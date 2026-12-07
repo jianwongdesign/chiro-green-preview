@@ -250,7 +250,7 @@ address {font-style:normal;margin:1rem 0}
 }
 
 @media(min-width:44.01rem) and (min-height:30rem) {
-  .home-services .services-intro {position:sticky;top:clamp(1.25rem,4vh,3rem)}
+  .split > .services-intro {position:sticky;top:clamp(1.25rem,4vh,3rem)}
 }
 
 /* Consultation photographs stay in view together as each profile opens. */
