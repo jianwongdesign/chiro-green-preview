@@ -33,9 +33,9 @@ h3 {font-size:clamp(1.2rem,1.7vw,1.65rem);letter-spacing:-.025em}
 .callout .button:hover {background:#ebf7c8}
 .under,.reading a,.review-link {display:inline-block;text-decoration:underline;text-underline-offset:.27em}
 .split,.detail {display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(2rem,7vw,8rem);align-items:start}
-.lead,.mast-copy>p {font-size:clamp(1.03rem,1.4vw,1.25rem);color:var(--muted);max-width:46ch}
+.lead,.mast-copy>p {font-size:clamp(1.03rem,1.4vw,1.25rem);color:var(--muted);text-wrap:pretty}
 .directory-row,.prices a,.phone {display:flex;align-items:center;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);padding:1.25rem 0}
-.directory-row p {color:var(--muted);margin:.35rem 0 0;max-width:58ch}
+.directory-row p {color:var(--muted);margin:.35rem 0 0;text-wrap:pretty}
 .directory-row>span {font-size:1.4rem;color:var(--green)}
 .directory-row:last-child,.prices a:last-child {border-bottom:1px solid var(--line)}
 .directory-row:hover h3,.journal-card:hover h3,.prices a:hover span {text-decoration:underline;text-underline-offset:4px}
@@ -43,7 +43,7 @@ h3 {font-size:clamp(1.2rem,1.7vw,1.65rem);letter-spacing:-.025em}
 .story-photo {display:block;width:100%;height:auto}
 .story-copy {min-width:0;padding:clamp(1.5rem,3.5vw,4rem)}
 .mast-photo img {width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-.story p {max-width:44ch}
+.story p {text-wrap:pretty}
 .story .under {margin-right:1rem}
 .section-title {justify-content:space-between;gap:1rem;margin-bottom:2rem}
 .journal-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3rem 2rem}
@@ -59,7 +59,7 @@ footer {background:#f4f7f6}
 .foot-bottom {gap:1.2rem;border-top:1px solid var(--line);padding-block:1.3rem;font-size:.85rem}
 .foot-bottom span {margin-right:auto}
 .mast {background:var(--ice);padding:clamp(2rem,5vw,5rem) max(var(--gutter),calc((100% - 90rem)/2));border-bottom:1px solid var(--line)}
-.mast-copy {max-width:65rem}
+.mast-copy {min-width:0}
 .mast-copy>p {margin:1rem 0 0}
 .mast.with-photo {padding:0}
 .mast-grid {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:stretch}
@@ -136,6 +136,7 @@ address {font-style:normal;margin:1rem 0}
   .footer-grid {gap:1.2rem;font-size:.94rem}
   .foot-bottom {flex-wrap:wrap}
   .foot-bottom span {width:100%}
+  .with-photo .mast-copy {padding-right:0}
   .mast-photo {min-height:0;aspect-ratio:2.1}
   .mast h1 {font-size:clamp(2.05rem,8.8vw,3.4rem)}
   .crumb {margin-bottom:1.1rem}
@@ -154,58 +155,40 @@ address {font-style:normal;margin:1rem 0}
   padding-inline:max(var(--gutter),calc((100% - 90rem)/2));
 }
 .hero-intro {
+  container-type:inline-size;
   display:grid;
-  grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);
-  align-items:end;
-  gap:5vw;
-  padding-block:clamp(1.75rem,4.6vh,4rem);
+  gap:clamp(.65rem,1.6vh,1.15rem);
+  padding-block:clamp(1.25rem,3.6vh,2.75rem);
 }
-.hero-specialty {margin:0 0 .85rem;font-size:.93rem;font-weight:700;color:var(--green)}
-.hero-intro h1 {font-size:clamp(3.4rem,6.4vw,7rem);line-height:.98;letter-spacing:-.06em}
-.hero-intro h1 span {display:block;color:var(--green)}
-.hero-invitation {justify-self:end;max-width:27rem}
-.hero-invitation p {margin:0 0 1.2rem;color:var(--muted);font-size:clamp(1rem,1.3vw,1.2rem);line-height:1.5}
-.hero-invitation .under {padding-block:.55rem}
+.hero-specialty {display:flex;align-items:center;gap:1rem;margin:0;color:var(--green);font-size:.94rem;font-weight:700}
+.hero-specialty::after {content:"";flex:1;border-top:1px solid var(--line)}
+.hero-intro h1 {font-size:clamp(3rem,9.8cqi,9rem);line-height:1.02;letter-spacing:-.06em}
+.hero-intro h1 span {color:var(--green)}
+.hero-invitation {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.65rem 2rem}
+.hero-invitation p {margin:0;color:var(--muted);font-size:clamp(1rem,1.35vw,1.2rem);text-wrap:pretty}
+@media (max-width:44rem) {
+  .hero-intro {gap:.55rem;padding-block:clamp(1rem,3vh,1.6rem)}
+  .hero-intro h1 {font-size:clamp(2.5rem,15.6cqi,5.4rem)}
+  .hero-invitation .actions {display:none}
+}
+@media (max-height:31rem) and (orientation:landscape) {
+  .hero-intro {padding-block:.5rem;gap:.3rem}
+  .hero-intro h1 {font-size:clamp(2rem,8vh,3rem)}
+  .hero-invitation .actions {display:none}
+}
 .hero-locations {display:flex;align-items:center;gap:clamp(1rem,3vw,3.5rem);min-height:4.1rem}
 .hero-locations>span {color:var(--muted);font-size:.92rem}
 .hero-locations a {display:inline-flex;align-items:baseline;gap:.55rem;padding-block:.7rem}
 .hero-locations a:hover b {text-decoration:underline}
 .hero-locations small {color:var(--muted);font-size:.9rem}
-@media(max-width:60rem) {
-  .hero-intro {gap:2rem;grid-template-columns:1.1fr 1fr}
-  .hero-intro h1 {font-size:clamp(3.3rem,7.4vw,4.7rem)}
-  .hero-invitation .actions {gap:.4rem 1rem}
-}
-@media(max-width:60rem) and (orientation:portrait),(max-width:44rem) {
-  .hero-intro {grid-template-columns:1fr;gap:1rem}
-  .hero-invitation {justify-self:start;max-width:39rem}
-  .hero-invitation p {margin-bottom:.85rem}
-
-}
 @media(max-width:44rem) {
   .home-hero {grid-template-rows:auto minmax(9rem,1fr) auto}
-  .hero-intro {padding-block:clamp(1.2rem,3.4vh,2rem);gap:.9rem}
-  .hero-intro h1 {font-size:clamp(2.6rem,11.8vw,4.6rem)}
-  .hero-specialty {margin-bottom:.6rem;font-size:.875rem}
-  .hero-invitation p {font-size:1rem;line-height:1.45}
-  .hero-invitation .actions {font-size:.92rem}
   .hero-locations {justify-content:space-between;gap:.5rem;min-height:3.4rem}
   .hero-locations small {display:none}
-}
-@media(max-height:42rem) and (max-width:44rem) {
-  .hero-intro {padding-block:.8rem;gap:.6rem}
-  .hero-intro h1 {font-size:2.55rem}
-  .hero-specialty {margin-bottom:.35rem}
-  .hero-invitation p {margin-bottom:.45rem}
-  .hero-invitation .button {padding-inline:.8rem}
 }
 @media(max-height:31rem) and (orientation:landscape) {
   :root {--header:3.5rem}
   .home-hero {grid-template-rows:auto minmax(5rem,1fr) auto}
-  .hero-intro {grid-template-columns:1fr 1fr;padding-block:.6rem;gap:1.3rem}
-  .hero-intro h1 {font-size:2.5rem}
-  .hero-invitation p {font-size:.95rem;line-height:1.35;margin:0 0 .3rem}
-  .hero-specialty {margin-bottom:.35rem}
   .hero-locations {min-height:2.7rem}
 }
 @media(max-width:24rem) {
@@ -242,10 +225,6 @@ address {font-style:normal;margin:1rem 0}
   .doctor-fallback img {max-width:32%;height:100%}
 }
 @media(max-width:24rem) and (max-height:40rem) {
-  .hero-intro {padding-block:.3rem;gap:.25rem}
-  .hero-intro h1 {font-size:2rem}
-  .hero-intro h1 span {display:inline}
-  .hero-invitation p {font-size:.91rem}
   .hero-locations {min-height:2.8rem}
 }
 
@@ -271,9 +250,6 @@ address {font-style:normal;margin:1rem 0}
 
 /* Consultation photographs stay in view together as each profile opens. */
 .home-hero {grid-template-rows:auto minmax(12rem,1fr) auto}
-.hero-intro {padding-block:clamp(1rem,3vh,2.2rem)}
-.hero-intro h1 {font-size:clamp(2.5rem,4.6vw,5rem)}
-.hero-intro h1 span {display:inline}
 #doctor-hero .doctor-cards {--open-fr:1.55fr}
 .doctor-cards .card-photo {filter:none;object-position:var(--scene-x,50%) var(--scene-y,40%)}
 .doctor-cards .expand-card:nth-child(1),.doctor-fallback a:nth-child(1) {--scene-x:31%;--scene-y:40%}
@@ -286,10 +262,6 @@ address {font-style:normal;margin:1rem 0}
 .hero-locations {padding-right:4rem}
 @media(max-width:767px) {
   .home-hero {grid-template-rows:auto minmax(14rem,1fr) auto}
-  .hero-intro {gap:.4rem;padding-block:clamp(.65rem,2vh,1.4rem)}
-  .hero-intro h1 {font-size:clamp(1.95rem,7.7vw,3.1rem)}
-  .hero-invitation p {margin:0}
-  .hero-invitation .actions {display:none}
   #doctor-hero .doctor-cards {--open-fr:1.4fr;--closed-min:48px;--open-min:120px}
   .doctor-cards .card-photo,.doctor-fallback img {width:56%;max-width:none}
   .doctor-cards .card-caption {right:52%;padding-inline:clamp(.65rem,3vw,1.15rem)}
@@ -303,8 +275,6 @@ address {font-style:normal;margin:1rem 0}
 }
 @media(max-height:31rem) and (orientation:landscape) {
   .home-hero {grid-template-rows:auto minmax(8rem,1fr) auto}
-  .hero-intro {padding-block:.4rem;align-items:center}
-  .hero-intro h1 {font-size:1.75rem}
   .hero-locations {padding-right:8rem}
 }
 @media print {.whatsapp-float {display:none}}
@@ -338,7 +308,7 @@ address {font-style:normal;margin:1rem 0}
 .fee-detail-page {padding-block:clamp(1.5rem,4vw,4.5rem)}
 .fee-detail-layout {display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--ice);border-radius:.5rem;overflow:hidden}
 .fee-detail-copy {padding:clamp(1.35rem,4vw,4.5rem)}
-.fee-detail-copy h1 {font-size:clamp(2rem,3.7vw,4rem);max-width:20ch}
+.fee-detail-copy h1 {font-size:clamp(2rem,3.7vw,4rem)}
 .fee-detail-price {font-size:clamp(2.8rem,5vw,5rem);font-weight:700;letter-spacing:-.06em;color:var(--green);border-top:1px solid var(--line);padding-top:1.2rem;margin:1.2rem 0}
 .fee-detail-price small {font-size:.85rem;letter-spacing:.04em}
 .fee-detail-photo {position:relative;min-height:15rem}
