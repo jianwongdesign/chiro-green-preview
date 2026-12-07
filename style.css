@@ -162,7 +162,7 @@ address {font-style:normal;margin:1rem 0}
 }
 .hero-specialty {display:flex;align-items:center;gap:1rem;margin:0;color:var(--green);font-size:.94rem;font-weight:700}
 .hero-specialty::after {content:"";flex:1;border-top:1px solid var(--line)}
-.hero-intro h1 {font-size:clamp(3rem,9.8cqi,9rem);line-height:1.02;letter-spacing:-.06em}
+.hero-intro h1 {font-size:clamp(3rem,9.1cqi,9rem);line-height:1.02;letter-spacing:-.06em}
 .hero-intro h1 span {color:var(--green)}
 .hero-invitation {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.65rem 2rem}
 .hero-invitation p {margin:0;color:var(--muted);font-size:clamp(1rem,1.35vw,1.2rem);text-wrap:pretty}
