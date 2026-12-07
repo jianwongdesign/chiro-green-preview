@@ -249,8 +249,24 @@ address {font-style:normal;margin:1rem 0}
   .hero-locations {min-height:2.8rem}
 }
 
-@media(min-width:44.01rem) and (min-height:30rem) {
-  .split > .services-intro {position:sticky;top:clamp(1.25rem,4vh,3rem)}
+@media (width > 44rem) {
+  .detail > .sidebox, .split > :first-child {
+    --panel-inset:clamp(1rem,5vh,3rem);
+    position:sticky;
+    top:var(--panel-inset);
+    align-self:start;
+    max-height:calc(100dvh - 2 * var(--panel-inset));
+    overflow-y:auto;
+  }
+  .split > .services-intro {--panel-inset:clamp(1rem,18vh,9rem)}
+}
+@media (width > 48rem) {
+  .booking-layout > .booking-summary {
+    position:sticky;
+    top:1rem;
+    max-height:calc(100dvh - 2rem);
+    overflow-y:auto;
+  }
 }
 
 /* Consultation photographs stay in view together as each profile opens. */
