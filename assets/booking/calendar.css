@@ -1,0 +1,50 @@
+.booking {padding-block:clamp(2rem,4vw,4rem)}
+.booking-heading h1 {font-size:clamp(2.6rem,5vw,4.6rem)}
+.booking-heading .lead {max-width:52ch}
+.booking-layout {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);align-items:start;gap:clamp(1rem,3vw,3rem);margin:2rem 0}
+.booking-layout[hidden] {display:none}
+.booking-picker,.booking-summary {padding:clamp(1rem,2.5vw,2rem);border:1px solid var(--line);border-radius:.5rem}
+.booking-picker {min-width:0}
+.booking h2,.branch-choice legend {font-size:1.4rem;font-weight:700;letter-spacing:-.025em;line-height:1.25}
+.branch-choice {border:0;padding:0;margin:0;display:flex;gap:.6rem}
+.branch-choice legend {padding:0 0 .8rem}
+.branch-choice label {position:relative;flex:1;cursor:pointer}
+.branch-choice input {position:absolute;opacity:0}
+.branch-choice span {display:block;height:100%;padding:.7rem;border:1px solid var(--line);border-radius:.3rem}
+.branch-choice small {display:block;color:var(--muted)}
+.branch-choice input:checked + span {background:var(--ice);border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.branch-choice input:focus-visible + span {outline:3px solid #146ca3}
+.calendar-head,.booking-contact {display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.calendar-head {margin:1.25rem 0 .75rem}
+.calendar-head button,.calendar-days button {border:0;color:var(--ink);background:transparent;font:inherit;cursor:pointer}
+.calendar-head button {font-size:1.6rem;min-width:44px;min-height:44px}
+.week-labels,.calendar-days {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+.week-labels {font-size:.85rem;color:var(--muted);border-block:1px solid var(--line);padding:.5rem 0}
+.calendar-days {row-gap:2px;margin-top:.4rem}
+.calendar-days button {height:44px;border-radius:4px;padding:0}
+.calendar-days button:enabled:hover {background:var(--ice)}
+.calendar-days button:disabled {text-decoration:line-through;text-decoration-thickness:1px}
+.calendar-days button[aria-current=date] {text-decoration:underline;text-underline-offset:.3rem}
+.calendar-days button[aria-pressed=true],.calendar-days button[aria-pressed=true]:hover {background:var(--deep);color:white;font-weight:700}
+.calendar-head button:disabled,.calendar-days button:disabled {color:#85938f;cursor:default}
+.booking-summary {background:var(--ice)}
+.booking-summary dl {margin:.75rem 0 1.2rem}
+.booking-summary dl div {padding:.65rem 0;border-bottom:1px solid var(--line)}
+.booking-summary dt,.booking-summary label {font-weight:700}
+.booking-summary dd {margin:0}
+.booking-summary small {font-weight:400}
+.booking-summary select {display:block;width:100%;min-height:44px;padding:.5rem;font:inherit;margin:.4rem 0 1rem}
+.booking-summary .button {width:100%}
+.booking-summary .button[aria-disabled=true] {background:#59716d;color:white;cursor:default}
+.booking-summary p {margin:.8rem 0 0;font-size:.9rem;color:var(--muted)}
+.booking-contact {padding:1.4rem 0;border-top:1px solid var(--line)}
+.booking-phones {display:grid;gap:.5rem}
+@media(max-width:48rem) {
+  .booking-layout {grid-template-columns:1fr}
+  .booking-contact {align-items:start;flex-direction:column}
+}
+@media(max-width:25rem) {
+  .booking-picker {padding:.8rem}
+  .calendar-head {gap:.35rem}
+  .calendar-head h2 {font-size:1.2rem}
+}
