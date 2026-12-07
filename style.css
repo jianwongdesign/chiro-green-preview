@@ -160,21 +160,20 @@ address {font-style:normal;margin:1rem 0}
   gap:clamp(.65rem,1.6vh,1.15rem);
   padding-block:clamp(1.25rem,3.6vh,2.75rem);
 }
-.hero-specialty {display:flex;align-items:center;gap:1rem;margin:0;color:var(--green);font-size:.94rem;font-weight:700}
+.hero-topline {display:flex;align-items:center;gap:1rem}
+.hero-specialty {flex:1;display:flex;align-items:center;gap:1rem;margin:0;color:var(--green);font-size:.94rem;font-weight:700}
 .hero-specialty::after {content:"";flex:1;border-top:1px solid var(--line)}
 .hero-intro h1 {font-size:clamp(3rem,9.1cqi,9rem);line-height:1.02;letter-spacing:-.06em}
 .hero-intro h1 span {color:var(--green)}
-.hero-invitation {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.65rem 2rem}
-.hero-invitation p {margin:0;color:var(--muted);font-size:clamp(1rem,1.35vw,1.2rem);text-wrap:pretty}
 @media (max-width:44rem) {
   .hero-intro {gap:.55rem;padding-block:clamp(1rem,3vh,1.6rem)}
   .hero-intro h1 {font-size:clamp(2.5rem,15.6cqi,5.4rem)}
-  .hero-invitation .actions {display:none}
+  .hero-topline .under {display:none}
 }
 @media (max-height:31rem) and (orientation:landscape) {
   .hero-intro {padding-block:.5rem;gap:.3rem}
   .hero-intro h1 {font-size:clamp(2rem,8vh,3rem)}
-  .hero-invitation .actions {display:none}
+  .hero-topline .under {display:none}
 }
 .hero-locations {display:flex;align-items:center;gap:clamp(1rem,3vw,3.5rem);min-height:4.1rem}
 .hero-locations>span {color:var(--muted);font-size:.92rem}
