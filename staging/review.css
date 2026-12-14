@@ -1,0 +1,5 @@
+.review-lock,.review-notice{position:fixed;z-index:2000;border:0;background:#063e44;color:white;box-shadow:0 2px 9px #102d3826;font:700 12px/1.35 DM,system-ui;border-radius:20px;padding:8px 13px}
+.review-lock{left:12px;bottom:calc(12px + env(safe-area-inset-bottom));cursor:pointer}
+.review-notice{left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));text-align:center;width:min(86vw,415px);padding:13px 20px;font-size:15px}
+.review-lock{position:static;display:block;width:100%;box-shadow:none;border-radius:0;padding:6px 12px;background:#d5ea96;color:#123936}
+.review-lock:focus-visible{outline:3px solid #006653;outline-offset:-3px}
