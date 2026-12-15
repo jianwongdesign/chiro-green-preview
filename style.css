@@ -107,6 +107,10 @@ footer {background:var(--mint)}
 .faq summary,.menu summary {cursor:pointer;font-weight:700}
 .faq .reading {padding:.7rem 0}
 .tint {background:var(--mint)}
+.team-initials {position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;background:var(--mint);color:var(--forest);font:550 clamp(3rem,6vw,5.5rem)/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em}
+.team-initials::before,.team-initials::after {content:"";position:absolute;z-index:-1;width:99%;aspect-ratio:1;border-radius:50%;border:1px solid #728c5a66}
+.team-initials::before {top:-60%;left:-19%;background:var(--lime)}
+.team-initials::after {bottom:-60%;right:-19%;background:#728c5a22}
 .people {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5rem}
 .people article {border-top:1px solid var(--line);padding-top:1rem}
 .people img {width:100%;aspect-ratio:1.3;object-fit:cover;object-position:50% 23%;margin-bottom:1rem}
@@ -235,83 +239,139 @@ address {font-style:normal;margin:1rem 0}
  .fee-detail-photo {min-height:0;aspect-ratio:2}
 }
 
-/* One choice controls the clinical photograph and the appointment destination.
-   Native radio controls preserve arrow-key and touch behaviour without JS. */
-.care {background:var(--forest);color:white}
-.care-intro {max-width:105rem;margin-inline:auto;display:grid;grid-template-columns:48% 52%;grid-template-rows:auto 1fr}
-.care-intro h1,.care-controls {margin-inline:var(--gutter) clamp(2.5rem,6vw,6rem)}
-.care-intro h1 {font-size:clamp(3rem,5.36vw,5.65rem);font-weight:580;line-height:1.08;letter-spacing:-.04em;padding-block:clamp(2rem,4.6vw,5rem) clamp(1.6rem,2.45vw,2.65rem)}
-.care-intro h1 span {display:block;color:var(--lime)}
-.care-controls {padding-bottom:clamp(2rem,4vw,4.25rem)}
-.featured-care {padding:0;border:0;margin:0;min-width:0}
-.featured-care legend {padding:0 0 .55rem;font-weight:500;font-size:.94rem;color:var(--mint)}
-.featured-care>div {display:flex;align-items:center;gap:.5rem;border-top:1px solid var(--sage)}
-.featured-care label {cursor:pointer;flex:1;display:flex;gap:.75rem;align-items:center;font-size:clamp(1.12rem,1.6vw,1.6rem);font-weight:560;min-height:clamp(3rem,4vw,4.2rem);letter-spacing:-.025em}
-.featured-care input {appearance:none;cursor:pointer;flex:none;margin:0;width:1.18rem;height:1.18rem;border:1.5px solid var(--mint);border-radius:50%}
-.featured-care input:checked {background:var(--lime);box-shadow:inset 0 0 0 4px var(--forest);border-color:var(--lime)}
-.featured-care label:is(:has(:checked),:hover) {color:var(--lime)}
-.featured-care a {font-size:.86rem;padding-block:.72rem;color:var(--mint)}
-.care-controls .actions {margin-top:clamp(1.1rem,2vw,2rem);gap:.8rem clamp(1rem,2vw,2.2rem)}
-.care-controls .button {display:none;background:var(--lime);color:var(--forest);min-height:52px}
-.care-controls .button:hover {background:white}
-.care :focus-visible {outline:3px solid var(--lime);outline-offset:4px}
-.promo-jump {display:inline-flex;align-items:center;gap:.45rem;font-size:.94rem;min-height:44px}
-.promo-jump:hover,.featured-care a:hover {color:var(--lime);text-decoration:underline;text-underline-offset:.25em}
-.care-scenes {grid-area:1/2/3/3;position:relative;overflow:hidden;border-bottom-left-radius:clamp(5rem,11vw,12rem)}
-.care-scenes img {display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%}
-.care-scenes img:nth-child(2) {object-position:50% 14%}
-.care-scenes img:nth-child(3) {object-position:50% 65%}
-.care-intro:has([value="chiropractic"]:checked) :is(.visit-chiropractic,.care-scenes img:first-child),
-.care-intro:has([value="shockwave"]:checked) :is(.visit-shockwave,.care-scenes img:nth-child(2)),
-.care-intro:has([value="decompression"]:checked) :is(.visit-decompression,.care-scenes img:nth-child(3)) {display:inline-flex}
-@media(prefers-reduced-motion:no-preference) {
-  .care-scenes img {animation:resolve .5s cubic-bezier(.16,1,.3,1)}
-  @keyframes resolve {from {transform:scale(1.035);opacity:.8} to {transform:none;opacity:1}}
+/* The notice, site navigation, treatment selector and clinic strip share one screen.
+   Keep a minimum height so zoom and unusually short windows can still scroll. */
+.care {
+  --chrome:calc(var(--header) + var(--preview-height,0px) + env(safe-area-inset-top,0px));
+  --space:clamp(1.2rem,4.25vh,3.3rem);
+  --inset:max(var(--gutter),calc((100vw - 90rem)/2));
+  min-height:calc(100vh - var(--chrome));
+  min-height:calc(100dvh - var(--chrome));
+  background:var(--forest);color:white;display:flex;flex-direction:column;
 }
-.hero-locations {background:var(--mint);color:var(--forest)}
-.hero-locations .wrap,.hero-locations a,.hero-locations span {display:flex;align-items:center;gap:.7rem}
-.hero-locations .wrap {min-height:5.4rem;gap:clamp(1.6rem,5vw,6rem)}
+.care-intro {
+  display:grid;grid-template-columns:49% 51%;grid-template-rows:1fr auto auto 1fr;
+  flex:1 0 auto;isolation:isolate;
+}
+.care-intro h1,.care-controls {margin-inline:var(--inset) clamp(2rem,5.5vw,7rem)}
+.care-intro h1 {
+  grid-area:2/1;font-size:clamp(2.8rem,min(6vw,9.4vh),6rem);font-weight:560;
+  line-height:1.065;letter-spacing:-.04em;padding-block:1.4rem var(--space);
+}
+.care-intro h1 span {display:block;color:var(--lime)}
+.care-controls {grid-area:3/1;padding-bottom:1.4rem}
+.featured-care {
+  border:0;min-width:0;margin:0;padding:0;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.55rem,1.2vw,1.6rem);
+}
+.featured-care legend {padding:0;margin-bottom:clamp(.5rem,1.5vh,1.2rem);font-size:clamp(.86rem,1.06vw,1.05rem);color:var(--mint);font-weight:500}
+.featured-care label {
+  position:relative;cursor:pointer;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:.55rem;padding:.6rem 0 clamp(.65rem,1.7vh,1.4rem);
+  font-size:clamp(.84rem,1.22vw,1.24rem);font-weight:560;letter-spacing:-.02em;
+  border-bottom:2px solid var(--sage);color:var(--mint);line-height:1.4;
+}
+.featured-care svg {height:clamp(1.6rem,3.5vh,2.45rem);width:auto;stroke-width:1.5}
+.featured-care input {position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.featured-care label:has(:checked) {color:var(--lime);border-color:var(--lime);box-shadow:inset 0 -2px var(--lime);font-weight:720}
+.featured-care label:hover {color:var(--lime);border-color:var(--lime)}
+.care :focus-visible,.featured-care label:has(:focus-visible) {outline:3px solid var(--lime);outline-offset:4px}
+.care-controls .actions {margin-top:var(--space);gap:.5rem clamp(1rem,2.35vw,2.6rem)}
+.care-controls .button {display:none;background:var(--lime);color:var(--forest);min-height:clamp(3rem,6.4vh,3.8rem);padding-inline:clamp(1.2rem,2vw,2rem);font-size:clamp(.94rem,1.2vw,1.13rem)}
+.care-controls .button:hover {background:white}
+.promo-jump,.scene a {display:inline-flex;align-items:center;gap:.5rem;min-height:44px;font-weight:550;font-size:clamp(.92rem,1.1vw,1.05rem)}
+.promo-jump:hover {color:var(--lime);text-decoration:underline;text-underline-offset:.25em}
+.care-scenes {grid-area:1/2/-1/3;position:relative;overflow:hidden;border-bottom-left-radius:min(13vw,24vh)}
+.scene,.scene img {position:absolute;inset:0;width:100%;height:100%}
+.scene {display:none}
+.scene img {object-fit:cover;object-position:50% 29%}
+.scene-shockwave img {object-position:50% 15%}
+.scene-decompression img {object-position:50% 68%}
+.scene a {
+  position:absolute;bottom:clamp(1rem,3.5vh,3rem);right:var(--inset);padding:.6rem 1.15rem;
+  background:white;color:var(--forest);border-radius:2rem;gap:.9rem;font-size:.9rem;
+}
+.scene a:hover,.scene a:focus-visible {background:var(--lime)}
+.scene a:focus-visible {outline-color:var(--forest)}
+.care-intro:has([value="chiropractic"]:checked) :is(.visit-chiropractic,.scene-chiropractic),
+.care-intro:has([value="shockwave"]:checked) :is(.visit-shockwave,.scene-shockwave),
+.care-intro:has([value="decompression"]:checked) :is(.visit-decompression,.scene-decompression) {display:inline-flex}
+@media(prefers-reduced-motion:no-preference) {
+  .scene img {animation:resolve .55s cubic-bezier(.16,1,.3,1)}
+  @keyframes resolve {from {transform:scale(1.05);opacity:.76} to {transform:none;opacity:1}}
+  .featured-care svg,.scene a svg,.hero-locations a svg {transition:transform .25s ease-out}
+  .featured-care label:has(:checked) svg {transform:translateY(-3px)}
+  .scene a:hover svg,.hero-locations a:hover svg {transform:translateX(4px)}
+}
+.hero-locations {background:var(--mint);color:var(--forest);padding-bottom:env(safe-area-inset-bottom,0px)}
+.hero-locations .wrap,.hero-locations a,.hero-locations span {display:flex;align-items:center;gap:.75rem}
+.hero-locations .wrap {min-height:clamp(4rem,9.5vh,6.5rem);gap:clamp(2rem,5.5vw,6rem)}
 .hero-locations a {min-height:44px}
 .hero-locations a:hover b {text-decoration:underline;text-underline-offset:.2em}
 .hero-locations svg {color:var(--green)}
-.hero-locations small {font-size:.95rem;color:var(--muted)}
-.hero-locations b {font-weight:700;font-size:1.15rem}
+.hero-locations small {font-size:.96rem;color:var(--muted)}
+.hero-locations b {font-weight:700;font-size:1.1rem}
+@media(min-width:106rem) {
+  .care-intro {grid-template-columns:50% 50%}
+  .care-scenes {margin-right:max(0px,calc(var(--inset) - 24rem))}
+  .scene a {right:min(var(--inset),6rem)}
+}
 @media(max-width:68rem) {
-  .care-intro {grid-template-columns:52% 48%}
-  .care-intro h1,.care-controls {margin-right:3vw}
-  .care-intro h1 {font-size:6.1vw}
-  .care-controls .actions {gap:1rem}
+  .care-intro {grid-template-columns:53% 47%}
+  .care-intro h1,.care-controls {margin-right:3.5vw}
+  .care-intro h1 {font-size:min(6.7vw,9.6vh)}
+  .care-controls .actions {gap:1.3vw}
   .care-controls .button {padding-inline:1rem;font-size:.94rem}
   .promo-jump {font-size:.88rem}
   .hero-locations .wrap {gap:2rem}
 }
 @media(max-width:55rem) {
   .hero-locations small {display:none}
-  .care-controls .actions {gap:.5rem}
-  .care-controls .button {font-size:.85rem;padding:.65rem .85rem;gap:.45rem;min-height:46px}
-  .promo-jump {font-size:.84rem;gap:.15rem}
+  .care-controls .button {font-size:.88rem;padding:.65rem .95rem;gap:.45rem;min-height:46px}
+  .promo-jump {font-size:.84rem;gap:.28rem}
 }
-@media(max-width:46rem) {
-  .care-intro {display:flex;flex-direction:column}
+@media(max-width:46rem), (max-width:64rem) and (max-aspect-ratio:4/5) {
+  .care {--space:clamp(1rem,2.75vh,2rem)}
+  .care-intro {grid-template-columns:100%;grid-template-rows:auto 1fr auto}
   .care-intro h1,.care-controls {margin-inline:var(--gutter)}
-  .care-intro h1 {font-size:8.8vw;line-height:1.14;padding-block:1.6rem 1.4rem}
-  .care-intro h1 span {display:block}
-  .care-scenes {order:1;width:calc(100% - var(--gutter));aspect-ratio:1.46;max-height:22rem;border-bottom-left-radius:4rem;margin-left:var(--gutter)}
-  .care-scenes img:first-child {object-position:50% 29%}
-  .care-controls {order:2;padding-block:1.1rem 1.5rem}
-  .featured-care legend {font-size:.86rem}
-  .featured-care a {font-size:.8rem}
+  .care-intro h1 {grid-area:1/1;font-size:min(9.45vw,6vh,4.2rem);line-height:1.1;padding-block:var(--space)}
+  .care-scenes {grid-area:2/1;min-height:8rem;margin-left:var(--gutter);border-bottom-left-radius:clamp(3.4rem,16vw,7rem)}
+  .scene a {bottom:1rem;right:var(--gutter);font-size:.82rem;gap:.55rem;padding:.45rem .9rem}
+  .care-controls {grid-area:3/1;padding-block:calc(var(--space) * .8) var(--space)}
+  .featured-care legend {font-size:.9rem;margin-bottom:.35rem}
+  .featured-care label {padding-block:.5rem .8rem;gap:.45rem;font-size:clamp(.78rem,3.45vw,1.06rem)}
   .care-controls .actions {justify-content:space-between;gap:.25rem}
-  .care-controls .button {font-size:.92rem;padding-inline:1rem}
-  .hero-locations .wrap {gap:.5rem;justify-content:space-between;min-height:4.1rem}
-  .hero-locations :is(a,span) {font-size:.84rem;gap:.4rem}
-  .hero-locations b {font-size:.94rem}
+  .care-controls .button {font-size:clamp(.9rem,3.8vw,1.1rem);padding-inline:clamp(.75rem,4vw,1.5rem)}
+  .hero-locations .wrap {gap:.5rem;justify-content:space-between;min-height:clamp(3.25rem,7.6vh,5.4rem)}
+  .hero-locations :is(a,span) {font-size:.88rem;gap:.4rem}
+  .hero-locations b {font-size:.96rem}
   .hero-locations a svg {width:16px}
 }
 @media(max-width:23rem) {
   .care-controls .actions svg,.hero-locations a svg {display:none}
   .care-controls .button,.promo-jump {font-size:.8rem}
-  .care-controls .button {padding-inline:.7rem}
+  .featured-care label {font-size:.74rem}
+}
+@media(max-height:39rem) {
+  .care {--space:.8rem}
+  .featured-care label {padding-block:.35rem .55rem;gap:.28rem}
+  .featured-care svg {height:1.4rem}
+  .scene a {bottom:.7rem}
+  .hero-locations .wrap {min-height:3rem}
+  .scene a {right:.75rem;padding-inline:.8rem;gap:.35rem}
+}
+@media(orientation:landscape) and (max-height:33rem), (min-width:32rem) and (max-width:46rem) and (max-height:39rem) {
+  .care {--space:.65rem}
+  .care-intro {grid-template-columns:55% 45%;grid-template-rows:1fr auto auto 1fr}
+  .care-intro h1,.care-controls {margin-inline:4vw 3vw}
+  .care-intro h1 {grid-area:2/1;padding-block:.38rem .1rem;font-size:min(4.6vw,8.2vh);line-height:1.08}
+  .care-controls {grid-area:3/1;padding-block:0 .48rem}
+  .featured-care legend,.featured-care svg,.care-controls .actions svg {position:absolute;clip-path:inset(50%);height:1px;width:1px}
+  .featured-care label {font-size:clamp(.7rem,1.7vw,.92rem);min-height:44px;padding:0}
+  .care-controls .button,.promo-jump {font-size:clamp(.72rem,1.66vw,.93rem);min-height:44px}
+  .care-controls .actions {justify-content:space-between}
+  .care-scenes {grid-area:1/2/-1/3;margin-left:0;border-bottom-left-radius:4rem}
+  .scene a {padding:.35rem .85rem;font-size:.8rem;bottom:.65rem}
 }
 .approach>div:first-child {position:static;max-height:none;overflow:visible}
 .approach h2 span {display:block}
@@ -538,5 +598,33 @@ html {scrollbar-color:var(--sage) var(--mint);accent-color:var(--forest);caret-c
   .head-inner .button {padding-inline:.65rem}
 }
 @supports not selector(:has(input:checked)) {
-  .care-scenes img:first-child,.care-controls .visit-chiropractic {display:inline-flex}
+  .scene-chiropractic,.care-controls .visit-chiropractic {display:inline-flex}
+}
+
+/* Practitioner directory and individual biographies */
+.profile-link {display:inline-flex;align-items:center;gap:.55rem;min-height:44px;border-radius:2rem;background:var(--mint);padding:.55rem 1.15rem;font-size:.91rem;font-weight:620}
+.people .profile-link {margin-top:.8rem}
+.people strong {display:block}
+.profile {max-width:75rem;padding-block:clamp(1.4rem,3vw,3.6rem)}
+.profile-layout {display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr);align-items:center;gap:clamp(2rem,6vw,7.5rem)}
+.profile-portrait {overflow:hidden;border-radius:var(--radius) var(--radius) var(--curve) var(--radius);background:var(--mint)}
+.profile-portrait>* {aspect-ratio:4/5;width:100%;object-fit:cover;object-position:center top}
+.profile-copy h1 {font-size:clamp(2.6rem,5vw,4.8rem);text-wrap:balance;line-height:1.1}
+.profile-focus {font-size:clamp(1.12rem,1.8vw,1.6rem);line-height:1.35;font-weight:580;letter-spacing:-.025em;color:var(--green);margin:1rem 0}
+.profile-description {margin:clamp(1.2rem,2vw,2rem) 0;padding-block:clamp(1.2rem,2vw,2rem) 0;border-top:1px solid var(--line);font-size:clamp(1rem,1.4vw,1.22rem);max-width:54ch;text-wrap:pretty;line-height:1.75}
+.profile-nav {display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:clamp(2rem,4vw,4rem);border-top:1px solid var(--line);padding-top:1.2rem}
+.profile-nav a {display:flex;align-items:center;gap:.8rem;min-height:48px;font-weight:600}
+.profile-nav a:hover {text-decoration:underline;text-underline-offset:.24em}
+.profile-nav a[rel=next] {text-align:right}
+.profile-nav svg {flex:none;color:var(--green)}
+.profile-nav a[rel=prev] svg {transform:rotate(180deg)}
+@media(max-width:44rem) {
+ .profile-layout {grid-template-columns:1fr;gap:1.55rem}
+ .profile-portrait {width:min(100%,23rem);margin:auto}
+ .profile-portrait>* {aspect-ratio:1.22;object-position:50% 10%}
+ .profile-copy h1 {font-size:clamp(2rem,8.8vw,3rem)}
+ .profile-focus {margin-top:.65rem}
+ .profile-nav a {font-size:.9rem;gap:.5rem}
+ .profile-copy .actions {gap:.8rem;font-size:.92rem}
+ .profile-copy .button {padding-inline:1rem}
 }
