@@ -243,7 +243,7 @@ address {font-style:normal;margin:1rem 0}
    Keep a minimum height so zoom and unusually short windows can still scroll. */
 .care {
   --chrome:calc(var(--header) + var(--preview-height,0px) + env(safe-area-inset-top,0px));
-  --space:clamp(1.2rem,4.25vh,3.3rem);
+  --space:clamp(1.1rem,3.6vh,3rem);
   --inset:max(var(--gutter),calc((100vw - 90rem)/2));
   min-height:calc(100vh - var(--chrome));
   min-height:calc(100dvh - var(--chrome));
@@ -253,11 +253,22 @@ address {font-style:normal;margin:1rem 0}
   display:grid;grid-template-columns:49% 51%;grid-template-rows:1fr auto auto 1fr;
   flex:1 0 auto;isolation:isolate;
 }
-.care-intro h1,.care-controls {margin-inline:var(--inset) clamp(2rem,5.5vw,7rem)}
+.care-heading,.care-controls {margin-inline:var(--inset) clamp(2rem,5.5vw,7rem)}
+.care-heading {grid-area:2/1;padding-block:1.4rem var(--space)}
 .care-intro h1 {
-  grid-area:2/1;font-size:clamp(2.8rem,min(6vw,9.4vh),6rem);font-weight:560;
-  line-height:1.065;letter-spacing:-.04em;padding-block:1.4rem var(--space);
+  font-size:clamp(2.4rem,min(6vw,8.6vh),6rem);font-weight:560;
+  line-height:1.065;letter-spacing:-.04em;
 }
+.care-facts {
+  --divider-gap:clamp(.7rem,1.2vw,1.5rem);
+  display:flex;align-items:center;margin-top:calc(var(--space) * .6);
+  color:var(--mint);font-size:clamp(.8rem,1.05vw,1.06rem);font-weight:540;
+}
+.care-facts a {display:flex;align-items:center;gap:.45em;position:relative;min-height:2.5rem;white-space:nowrap}
+.care-facts a+a {margin-left:calc(2 * var(--divider-gap))}
+.care-facts a+a::before {content:"";position:absolute;left:calc(-1 * var(--divider-gap));height:1em;border-left:1px solid var(--sage)}
+.care-facts svg {width:1.18em;height:1.18em;color:var(--lime)}
+.care-facts a:hover {color:var(--lime);text-decoration:underline;text-underline-offset:.25em}
 .care-intro h1 span {display:block;color:var(--lime)}
 .care-controls {grid-area:3/1;padding-bottom:1.4rem}
 .featured-care {
@@ -318,14 +329,16 @@ address {font-style:normal;margin:1rem 0}
 }
 @media(max-width:68rem) {
   .care-intro {grid-template-columns:53% 47%}
-  .care-intro h1,.care-controls {margin-right:3.5vw}
-  .care-intro h1 {font-size:min(6.7vw,9.6vh)}
+  .care-heading,.care-controls {margin-right:3.5vw}
+  .care-intro h1 {font-size:min(6.7vw,8.6vh)}
   .care-controls .actions {gap:1.3vw}
   .care-controls .button {padding-inline:1rem;font-size:.94rem}
   .promo-jump {font-size:.88rem}
   .hero-locations .wrap {gap:2rem}
 }
 @media(max-width:55rem) {
+  .care-facts {--divider-gap:.6rem;font-size:.76rem}
+  .care-facts a:not(:last-child) svg {display:none}
   .hero-locations small {display:none}
   .care-controls .button {font-size:.88rem;padding:.65rem .95rem;gap:.45rem;min-height:46px}
   .promo-jump {font-size:.84rem;gap:.28rem}
@@ -333,8 +346,11 @@ address {font-style:normal;margin:1rem 0}
 @media(max-width:46rem), (max-width:64rem) and (max-aspect-ratio:4/5) {
   .care {--space:clamp(1rem,2.75vh,2rem)}
   .care-intro {grid-template-columns:100%;grid-template-rows:auto 1fr auto}
-  .care-intro h1,.care-controls {margin-inline:var(--gutter)}
-  .care-intro h1 {grid-area:1/1;font-size:min(9.45vw,6vh,4.2rem);line-height:1.1;padding-block:var(--space)}
+  .care-heading,.care-controls {margin-inline:var(--gutter)}
+  .care-heading {grid-area:1/1;padding-block:var(--space) calc(var(--space) * .5)}
+  .care-intro h1 {font-size:min(9.45vw,6vh,4.2rem);line-height:1.1}
+  .care-facts {font-size:clamp(.7rem,3.3vw,1rem);--divider-gap:2.6vw;margin-top:calc(var(--space) * .3)}
+  .care-facts a {min-height:2.15rem}
   .care-scenes {grid-area:2/1;min-height:8rem;margin-left:var(--gutter);border-bottom-left-radius:clamp(3.4rem,16vw,7rem)}
   .scene a {bottom:1rem;right:var(--gutter);font-size:.82rem;gap:.55rem;padding:.45rem .9rem}
   .care-controls {grid-area:3/1;padding-block:calc(var(--space) * .8) var(--space)}
@@ -352,7 +368,7 @@ address {font-style:normal;margin:1rem 0}
   .care-controls .button,.promo-jump {font-size:.8rem}
   .featured-care label {font-size:.74rem}
 }
-@media(max-height:39rem) {
+@media(max-height:42rem) {
   .care {--space:.8rem}
   .featured-care label {padding-block:.35rem .55rem;gap:.28rem}
   .featured-care svg {height:1.4rem}
@@ -360,11 +376,26 @@ address {font-style:normal;margin:1rem 0}
   .hero-locations .wrap {min-height:3rem}
   .scene a {right:.75rem;padding-inline:.8rem;gap:.35rem}
 }
+@media(min-width:46.01rem) and (max-height:39rem) {
+  .care-heading {padding-block:.55rem}
+  .care-facts {margin-top:.25rem}
+  .care-facts a {min-height:2rem}
+  .care-controls {padding-bottom:.55rem}
+}
+@media(max-width:32rem) and (max-height:37rem) {
+  .care {--space:.6rem}
+  .care-facts a {min-height:1.75rem}
+  .care-scenes {min-height:6.75rem}
+  .care-intro h1 {font-size:min(9.45vw,4.85vh)}
+}
 @media(orientation:landscape) and (max-height:33rem), (min-width:32rem) and (max-width:46rem) and (max-height:39rem) {
-  .care {--space:.65rem}
+  .care {--space:.45rem}
   .care-intro {grid-template-columns:55% 45%;grid-template-rows:1fr auto auto 1fr}
-  .care-intro h1,.care-controls {margin-inline:4vw 3vw}
-  .care-intro h1 {grid-area:2/1;padding-block:.38rem .1rem;font-size:min(4.6vw,8.2vh);line-height:1.08}
+  .care-heading,.care-controls {margin-inline:4vw 3vw}
+  .care-heading {grid-area:2/1;padding-block:.38rem .1rem}
+  .care-intro h1 {font-size:min(4.6vw,7.3vh);line-height:1.08}
+  .care-facts {font-size:clamp(.68rem,1.55vw,.85rem);--divider-gap:1.2vw;margin-top:.15rem}
+  .care-facts a {min-height:1.6rem}
   .care-controls {grid-area:3/1;padding-block:0 .48rem}
   .featured-care legend,.featured-care svg,.care-controls .actions svg {position:absolute;clip-path:inset(50%);height:1px;width:1px}
   .featured-care label {font-size:clamp(.7rem,1.7vw,.92rem);min-height:44px;padding:0}
@@ -372,6 +403,12 @@ address {font-style:normal;margin:1rem 0}
   .care-controls .actions {justify-content:space-between}
   .care-scenes {grid-area:1/2/-1/3;margin-left:0;border-bottom-left-radius:4rem}
   .scene a {padding:.35rem .85rem;font-size:.8rem;bottom:.65rem}
+}
+@media(orientation:landscape) and (max-height:25rem) {
+  .care-controls {padding-bottom:.2rem}
+  body:has(.care) {--header:3.375rem}
+  body:has(.care) .brand img {max-height:3rem;object-fit:contain}
+  body:has(.care) .header .button {min-height:44px;padding-block:.5rem}
 }
 .approach>div:first-child {position:static;max-height:none;overflow:visible}
 .approach h2 span {display:block}
