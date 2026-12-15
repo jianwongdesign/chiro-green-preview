@@ -52,7 +52,7 @@
       "Preferred time: " + time.value + " (Singapore time)", "",
       "Please let me know if this is available.", "Thank you.",
     ].join("\r\n");
-    email.href = "mailto:info@chirotherapy.com.sg?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    email.href = "#preview-only";
     email.removeAttribute("aria-disabled");
   }
   function render() {
