@@ -6,6 +6,9 @@
   const monthLabel = document.querySelector("#booking-month");
   const previous = document.querySelector("#previous-month");
   const time = document.querySelector("#request-time");
+  const care = document.querySelector("#request-care");
+  const requested = location.hash.slice(1);
+  if (Array.from(care.options).some(option => option.value === requested)) care.value = requested;
   const email = document.querySelector("#request-email");
   const singapore = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Asia/Singapore", year: "numeric", month: "numeric", day: "numeric",
@@ -48,6 +51,7 @@
     const subject = "Appointment request · " + branch();
     const body = [
       "Hello Chirotherapy,", "", "I’d like to request a visit.",
+      ...(care.value ? ["Treatment: " + care.selectedOptions[0].text] : []),
       "Clinic: " + branch(), "Preferred date: " + formatDate.format(selected),
       "Preferred time: " + time.value + " (Singapore time)", "",
       "Please let me know if this is available.", "Thank you.",
@@ -89,7 +93,7 @@
 
   calendar.addEventListener("change", event => {
     if (event.target.name === "branch") render();
-    if (event.target === time) updateRequest();
+    if (event.target === time || event.target === care) updateRequest();
   });
   days.addEventListener("click", event => {
     const button = event.target.closest("button[data-day]");

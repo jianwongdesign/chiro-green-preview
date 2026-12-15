@@ -1,5 +1,29 @@
 // Static review only. The active WooCommerce store never loads this script.
 (() => {
+  const menu = document.querySelector('.menu');
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu?.open) {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
+  });
+  document.addEventListener('click', event => {
+    if (menu?.open && !menu.contains(event.target)) menu.open = false;
+  });
+
+  // A visitor can use any booking link after choosing treatment on the home page.
+  const choices = document.querySelector('.featured-care');
+  if (choices) {
+    const bookingLinks = document.querySelectorAll('a[href="appointment/index.html"]');
+    function applyTreatment() {
+      const selected = choices.querySelector('input:checked');
+      if (!selected) return;
+      for (const link of bookingLinks) link.hash = selected.value;
+    }
+    choices.addEventListener('change', applyTreatment);
+    window.addEventListener('pageshow', applyTreatment);
+  }
+
   const root = new URL('../', document.currentScript.src);
   const key = 'chirotherapy-review-v1:' + root.pathname;
   const basket = document.querySelector('[data-basket]');
