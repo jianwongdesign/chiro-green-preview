@@ -1,5 +1,14 @@
 // Static review only. The active WooCommerce store never loads this script.
 (() => {
+  const fees = document.querySelector('#fees-alias a');
+  if (fees) {
+    const shop = new URL(fees.href);
+    shop.search = location.search;
+    shop.hash = location.hash;
+    location.replace(shop.href);
+    return;
+  }
+
   const menu = document.querySelector('.menu');
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && menu?.open) {
@@ -90,15 +99,41 @@
   }
 
   const filters = [...document.querySelectorAll('[data-filter]')];
-  function filter(value) {
-    for (const button of filters) button.setAttribute('aria-pressed', String(button.dataset.filter === value));
-    for (const card of document.querySelectorAll('[data-group]')) card.hidden = value !== '0' && card.dataset.group !== value;
+  if (filters.length) {
+    const catalogue = document.querySelector('.shop-catalogue');
+    const groups = [...catalogue.querySelectorAll('[data-category]')];
+    const status = catalogue.querySelector('.catalogue-status');
+    function filter(value) {
+      for (const button of filters) button.setAttribute('aria-pressed', String(button.dataset.filter === value));
+      let count = 0;
+      for (const group of groups) {
+        group.hidden = value !== '0' && group.dataset.category !== value;
+        if (!group.hidden) count += group.querySelectorAll('.store-card').length;
+      }
+      status.textContent = count + (count === 1 ? ' option' : ' options');
+    }
+    function followHash() {
+      const id = location.hash.slice(1);
+      const category = filters.find(button => button.dataset.section === id);
+      const item = document.getElementById(id);
+      filter(category?.dataset.filter ?? item?.dataset.group ?? '0');
+      if (item?.matches('.store-card')) {
+        item.focus({preventScroll:true});
+        item.scrollIntoView({block:'center'});
+      } else if (category) {
+        catalogue.scrollIntoView();
+      } else if (id === 'all-packages') {
+        item.scrollIntoView();
+      }
+    }
+    for (const button of filters) button.onclick = () => {
+      filter(button.dataset.filter);
+      const fragment = button.dataset.filter === '0' ? '' : '#' + button.dataset.section;
+      history.replaceState(null, '', location.pathname + location.search + fragment);
+    };
+    window.addEventListener('hashchange', followHash);
+    followHash();
   }
-  for (const button of filters) button.onclick = () => {
-    filter(button.dataset.filter);
-    history.replaceState(null, '', button.dataset.filter === '1' ? '#promotions' : location.pathname + location.search);
-  };
-  if (location.hash === '#promotions') filter('1');
 
   for (const button of document.querySelectorAll('[data-add]')) button.onclick = () => {
     const select = button.parentElement.querySelector('select');
