@@ -260,15 +260,20 @@ address {font-style:normal;margin:1rem 0}
   line-height:1.065;letter-spacing:-.04em;
 }
 .care-facts {
-  --divider-gap:clamp(.7rem,1.2vw,1.5rem);
-  display:flex;align-items:center;margin-top:calc(var(--space) * .6);
-  color:var(--mint);font-size:clamp(.8rem,1.05vw,1.06rem);font-weight:540;
+  --divider-gap:clamp(.8rem,1.7vw,2.2rem);
+  display:flex;margin-top:calc(var(--space) * .78);
+  color:var(--mint);font-size:clamp(.78rem,1vw,1rem);font-weight:500;line-height:1.25;
 }
-.care-facts a {display:flex;align-items:center;gap:.45em;position:relative;min-height:2.5rem;white-space:nowrap}
-.care-facts a+a {margin-left:calc(2 * var(--divider-gap))}
-.care-facts a+a::before {content:"";position:absolute;left:calc(-1 * var(--divider-gap));height:1em;border-left:1px solid var(--sage)}
-.care-facts svg {width:1.18em;height:1.18em;color:var(--lime)}
-.care-facts a:hover {color:var(--lime);text-decoration:underline;text-underline-offset:.25em}
+.care-facts a,.care-facts {gap:calc(2 * var(--divider-gap))}
+.care-facts a {display:flex;align-items:center;white-space:nowrap}
+.care-facts span {position:relative;display:grid;gap:.32em}
+.care-facts a+a span::before {
+  content:"";position:absolute;left:calc(-1 * var(--divider-gap));inset-block:10%;border-left:1px solid var(--sage);
+}
+.care-facts strong {display:flex;align-items:baseline;font-size:1.78em;font-weight:650;letter-spacing:-.035em;line-height:1.12;color:var(--lime)}
+.care-facts small {font-size:.68em;font-weight:520;margin-left:.07em}
+.care-facts svg {width:.8em;height:.8em;margin-right:.18em;align-self:center}
+.care-facts a:hover span {text-decoration:underline;text-underline-offset:.2em}
 .care-intro h1 span {display:block;color:var(--lime)}
 .care-controls {grid-area:3/1;padding-bottom:1.4rem}
 .featured-care {
@@ -338,7 +343,6 @@ address {font-style:normal;margin:1rem 0}
 }
 @media(max-width:55rem) {
   .care-facts {--divider-gap:.6rem;font-size:.76rem}
-  .care-facts a:not(:last-child) svg {display:none}
   .hero-locations small {display:none}
   .care-controls .button {font-size:.88rem;padding:.65rem .95rem;gap:.45rem;min-height:46px}
   .promo-jump {font-size:.84rem;gap:.28rem}
@@ -349,8 +353,8 @@ address {font-style:normal;margin:1rem 0}
   .care-heading,.care-controls {margin-inline:var(--gutter)}
   .care-heading {grid-area:1/1;padding-block:var(--space) calc(var(--space) * .5)}
   .care-intro h1 {font-size:min(9.45vw,6vh,4.2rem);line-height:1.1}
-  .care-facts {font-size:clamp(.7rem,3.3vw,1rem);--divider-gap:2.6vw;margin-top:calc(var(--space) * .3)}
-  .care-facts a {min-height:2.15rem}
+  .care-facts {font-size:clamp(.69rem,3.15vw,1rem);--divider-gap:min(3.9vw,2.2rem);margin-top:calc(var(--space) * .75)}
+  .care-facts strong {font-size:1.6em}
   .care-scenes {grid-area:2/1;min-height:8rem;margin-left:var(--gutter);border-bottom-left-radius:clamp(3.4rem,16vw,7rem)}
   .scene a {bottom:1rem;right:var(--gutter);font-size:.82rem;gap:.55rem;padding:.45rem .9rem}
   .care-controls {grid-area:3/1;padding-block:calc(var(--space) * .8) var(--space)}
@@ -379,13 +383,14 @@ address {font-style:normal;margin:1rem 0}
 @media(min-width:46.01rem) and (max-height:39rem) {
   .care-heading {padding-block:.55rem}
   .care-facts {margin-top:.25rem}
-  .care-facts a {min-height:2rem}
+  .care-facts strong {font-size:1.45em}
   .care-controls {padding-bottom:.55rem}
 }
-@media(max-width:32rem) and (max-height:37rem) {
+@media(max-width:46rem) and (max-height:40rem) {
   .care {--space:.6rem}
-  .care-facts a {min-height:1.75rem}
-  .care-scenes {min-height:6.75rem}
+  .care-facts {font-size:clamp(.69rem,3.15vw,.78rem);margin-top:.35rem}
+  .care-facts strong {font-size:1.35em}
+  .care-scenes {min-height:min(6.75rem,17vh)}
   .care-intro h1 {font-size:min(9.45vw,4.85vh)}
 }
 @media(orientation:landscape) and (max-height:33rem), (min-width:32rem) and (max-width:46rem) and (max-height:39rem) {
@@ -395,7 +400,8 @@ address {font-style:normal;margin:1rem 0}
   .care-heading {grid-area:2/1;padding-block:.38rem .1rem}
   .care-intro h1 {font-size:min(4.6vw,7.3vh);line-height:1.08}
   .care-facts {font-size:clamp(.68rem,1.55vw,.85rem);--divider-gap:1.2vw;margin-top:.15rem}
-  .care-facts a {min-height:1.6rem}
+  .care-facts strong {font-size:1.25em}
+  .care-facts span {gap:.08em}
   .care-controls {grid-area:3/1;padding-block:0 .48rem}
   .featured-care legend,.featured-care svg,.care-controls .actions svg {position:absolute;clip-path:inset(50%);height:1px;width:1px}
   .featured-care label {font-size:clamp(.7rem,1.7vw,.92rem);min-height:44px;padding:0}
@@ -405,6 +411,8 @@ address {font-style:normal;margin:1rem 0}
   .scene a {padding:.35rem .85rem;font-size:.8rem;bottom:.65rem}
 }
 @media(orientation:landscape) and (max-height:25rem) {
+  .care-intro h1 {font-size:min(4.6vw,6.6vh)}
+  .care-facts {font-size:.7rem}
   .care-controls {padding-bottom:.2rem}
   body:has(.care) {--header:3.375rem}
   body:has(.care) .brand img {max-height:3rem;object-fit:contain}
