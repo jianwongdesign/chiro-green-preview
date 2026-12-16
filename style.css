@@ -70,6 +70,39 @@ h3 {font-size:clamp(1.2rem,1.7vw,1.65rem);letter-spacing:-.025em}
 .callout {background:var(--deep);color:white;padding:clamp(2.4rem,4.5vw,5rem) max(var(--gutter),calc((100% - 90rem)/2));display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
 .callout p {margin:.5rem 0 0;color:var(--mint)}
 .callout :focus-visible {outline-color:var(--lime)}
+.visit-plan {display:grid;grid-template-columns:1fr;gap:1.8rem;align-items:center}
+.visit-plan .visit-copy {max-width:42rem}
+.visit-copy p {max-width:53ch;margin-top:1rem;text-wrap:pretty}
+.visit-copy .actions {margin-top:1.55rem;gap:.65rem 1.6rem}
+.visit-copy .under {display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.visit-copy .under:hover {color:var(--lime)}
+.visit-offer {border-top:1px solid var(--sage);padding-top:1.6rem}
+.visit-offer .eyebrow {color:var(--lime);margin:0 0 .65rem}
+.visit-offer h3 {font-size:clamp(1.35rem,2vw,2rem)}
+.visit-price {display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin:1rem 0;font-variant-numeric:tabular-nums}
+.visit-price strong {color:var(--lime);font-size:clamp(2.65rem,4.7vw,4.5rem);line-height:1.05;letter-spacing:-.045em;font-weight:620}
+.visit-price span {color:var(--mint)}
+.visit-price b {color:var(--forest);background:var(--lime);border-radius:2rem;font-size:.9rem;padding:.25rem .8rem}
+.visit-plan .visit-terms {grid-column:1/-1;border-top:1px solid var(--sage);padding-top:1.2rem;margin:0;font-size:.92rem;text-wrap:pretty}
+@media(min-width:52rem) {
+  .visit-plan:has(.visit-offer) {grid-template-columns:1fr 1fr;gap:clamp(2rem,3vw,3.2rem) 5vw}
+  .visit-offer {border:0;border-left:1px solid var(--sage);padding:0 0 0 5vw}
+}
+@media(max-width:25rem) {
+  .visit-price {gap:.6rem}
+  .visit-price span,.visit-price b {font-size:.82rem}
+  .visit-price b {padding-inline:.6rem}
+  .visit-copy .actions {gap:.5rem 1rem}
+  .visit-copy .button {padding-inline:1rem}
+  .visit-copy .actions {font-size:.9rem}
+}
+@media(max-width:22rem) {
+  .visit-copy .button svg {display:none}
+}
+@media(min-width:52rem) and (max-width:59rem) {
+  .visit-price {gap:.6rem}
+  .visit-price b {padding-inline:.65rem}
+}
 .mast {background:var(--mint);padding:clamp(2rem,4.5vw,4.5rem) max(var(--gutter),calc((100% - 90rem)/2));border-bottom:1px solid var(--line)}
 .mast-copy {min-width:0}
 .mast-copy>p {margin:1rem 0 0}
