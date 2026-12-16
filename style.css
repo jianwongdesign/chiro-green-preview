@@ -173,8 +173,6 @@ figcaption {font-size:.95rem;color:var(--muted);margin-top:.65rem}
 .review-link {margin-bottom:3rem;display:block}
 .clinic-cards article {border-top:3px solid var(--sage);padding-top:1.2rem}
 address {font-style:normal;margin:1rem 0}
-.steps {margin:0;padding-left:2rem}
-.steps li {padding:1rem;border-top:1px solid var(--line)}
 .hours {margin:1rem 0}
 .hours div {padding:.7rem 0;border-top:1px solid var(--line)}
 .hours dd {margin:0;color:var(--muted)}
@@ -723,4 +721,60 @@ html {scrollbar-color:var(--sage) var(--mint);accent-color:var(--forest);caret-c
  .profile-nav a {font-size:.9rem;gap:.5rem}
  .profile-copy .actions {gap:.8rem;font-size:.92rem}
  .profile-copy .button {padding-inline:1rem}
+}
+
+/* First visit guide */
+.visit-welcome .actions {margin-top:1.7rem}
+.visit-welcome .under {display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.visit-welcome .mast-photo {width:100%}
+.visit-welcome .mast-photo img {object-position:48% 46%}
+.visit-prep {background:var(--mint);padding-block:clamp(2.2rem,4vw,4rem)}
+.visit-prep h2 {font-size:clamp(1.65rem,2.45vw,2.45rem)}
+.visit-columns {list-style:none;margin:clamp(1.6rem,2.7vw,2.8rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.4rem,3vw,3.3rem)}
+.visit-columns p,.visit-follow p,.visit-directions p {color:var(--muted);margin:.6rem 0 0;line-height:1.65}
+.visit-prep li {display:flex;gap:1rem}
+.visit-prep svg {flex:none;height:1.75rem;width:1.75rem;stroke-width:1.55}
+.visit-prep h3 {font-size:1.2rem;line-height:1.4}
+.visit-walkthrough img {width:100%;aspect-ratio:1.46;object-fit:cover;object-position:center 38%;border-radius:var(--radius)}
+.visit-walkthrough h3 {display:flex;align-items:baseline;gap:.7rem;margin-top:1.4rem;line-height:1.25}
+.visit-walkthrough h3 span {color:var(--green);font-variant-numeric:tabular-nums;font-size:.94rem;font-weight:600}
+.visit-follow {display:grid;grid-template-columns:minmax(0,.82fr) 1fr;align-items:center;gap:clamp(2rem,6vw,6.5rem);border-top:1px solid var(--line);padding-block:clamp(3rem,5.5vw,6rem)}
+.visit-follow img {width:100%;aspect-ratio:1/1.08;max-height:34rem;min-height:0;object-fit:cover;object-position:50% 44%;border-radius:var(--radius) var(--radius) var(--curve) var(--radius)}
+.visit-follow h3 {font-size:clamp(1.2rem,1.4vw,1.45rem);margin-top:1.65rem}
+.visit-follow p {max-width:57ch}
+.visit-more {display:inline-flex;min-height:44px;gap:.8rem;align-items:center;font-weight:650;margin-top:1.2rem}
+.visit-more:hover,.visit-location:hover strong {text-decoration:underline;text-underline-offset:.25em}
+.visit-directions {display:grid;grid-template-columns:minmax(0,.82fr) 1fr;gap:clamp(2rem,6vw,6.5rem);border-top:1px solid var(--line);padding-top:clamp(2rem,4vw,4rem)}
+.visit-location {display:flex;align-items:center;justify-content:space-between;gap:1.1rem;padding-block:1.2rem;color:var(--muted)}
+.visit-location:first-child {padding-top:0}
+.visit-location+.visit-location {border-top:1px solid var(--line)}
+.visit-location strong {display:block;color:var(--forest);font-size:1.15rem;margin-bottom:.2rem}
+.visit-location svg {flex:none;color:var(--forest)}
+@media(max-width:62rem) {
+  .visit-prep li {display:block}
+  .visit-prep svg {margin-bottom:.55rem}
+  .visit-walkthrough h3 {display:block;font-size:1.14rem}
+  .visit-walkthrough h3 span {display:block;margin-bottom:.5rem}
+  .visit-follow,.visit-directions {gap:2rem}
+  .visit-follow img {aspect-ratio:2/3;max-height:30rem}
+}
+@media(max-width:46rem) {
+  .visit-columns,.visit-follow,.visit-directions {grid-template-columns:minmax(0,1fr)}
+  .visit-prep li {display:flex}
+  .visit-walkthrough li {display:grid;grid-template-columns:36% 1fr;gap:.45rem 1.15rem;align-content:start}
+  .visit-walkthrough img {grid-row:span 2;aspect-ratio:1.05}
+  .visit-walkthrough h3 {margin:0}
+  .visit-walkthrough p {margin:0}
+  .visit-follow img {height:auto;aspect-ratio:1.22;object-position:50% 32%}
+  .visit-directions {gap:1.5rem;padding-bottom:2rem}
+}
+@media(max-width:34rem) {
+  .visit-welcome .actions {gap:.55rem 1rem;margin-top:1.1rem}
+  .visit-welcome .button {padding-inline:1rem}
+  .visit-walkthrough .visit-columns {gap:2.4rem}
+  .visit-walkthrough li {display:block}
+  .visit-walkthrough img {aspect-ratio:1.6}
+  .visit-walkthrough h3 {margin:1.15rem 0 .55rem;font-size:1.32rem}
+  .visit-walkthrough h3 span {display:inline;margin-right:.65rem}
+  .visit-follow {gap:1.6rem}
 }
