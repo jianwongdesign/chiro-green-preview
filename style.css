@@ -36,6 +36,29 @@ h3 {font-size:clamp(1.2rem,1.7vw,1.65rem);letter-spacing:-.025em}
 .brand {margin-right:auto}
 .head-inner .button,.desktop-nav a {white-space:nowrap}
 .brand img {width:clamp(9rem,14vw,13.5rem)}
+/* Draw around the round spine mark, leaving the wordmark side open. */
+@property --ct-logo-arc {syntax:"<angle>";inherits:false;initial-value:0deg}
+:is(.brand,.footer-logo) {position:relative}
+:is(.brand,.footer-logo) img {transform-origin:13.2% 52%}
+:is(.brand,.footer-logo)::after {
+  content:"";position:absolute;pointer-events:none;
+  left:13.2%;top:52%;width:27%;aspect-ratio:1;transform:translate(-50%,-50%);
+  --ct-logo-arc:var(--logo-sweep,0deg);
+  background:conic-gradient(from 132deg,var(--green) var(--ct-logo-arc),transparent 0);
+  mask:radial-gradient(closest-side,transparent calc(100% - 1.8px),black calc(100% - 1.2px),black calc(100% - .6px),transparent);
+}
+:is(.brand,.footer-logo):focus-visible {--logo-sweep:276deg;--logo-scale:1.04}
+@media(hover:hover) and (pointer:fine) {
+  :is(.brand,.footer-logo):hover {--logo-sweep:276deg;--logo-scale:1.04}
+}
+@media(prefers-reduced-motion:no-preference) {
+  :is(.brand,.footer-logo) img {transform:scale(var(--logo-scale,1));transition:transform .35s cubic-bezier(.2,.7,.25,1)}
+  :is(.brand,.footer-logo)::after {transition:--ct-logo-arc .48s cubic-bezier(.25,.7,.25,1)}
+  :is(.brand,.footer-logo):active {--logo-scale:.98}
+}
+@media(orientation:landscape) and (max-height:25rem) {
+  body:has(.care) .brand::after {display:none}
+}
 .desktop-nav {gap:clamp(.9rem,1.5vw,1.75rem);font-size:.94rem;font-weight:560}
 .desktop-nav a {display:grid;align-items:center;min-height:44px}
 .desktop-nav a:hover,.desktop-nav [aria-current] {color:var(--green);text-decoration:underline;text-underline-offset:5px}
