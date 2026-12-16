@@ -31,14 +31,14 @@ h3 {font-size:clamp(1.2rem,1.7vw,1.65rem);letter-spacing:-.025em}
 .skip {position:fixed;z-index:8;left:.75rem;clip-path:inset(50%);top:0;background:white;padding:.7rem}
 .skip:focus {clip-path:none}
 .header {background:#fff;position:relative;z-index:4;border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
-.head-inner,.desktop-nav,.actions,.section-title,.foot-bottom {display:flex;align-items:center}
+.head-inner,.desktop-nav,.actions,.section-title {display:flex;align-items:center}
 .head-inner {min-height:calc(var(--header) - 1px);gap:clamp(1rem,2.2vw,2.6rem)}
 .brand {margin-right:auto}
 .head-inner .button,.desktop-nav a {white-space:nowrap}
 .brand img {width:clamp(9rem,14vw,13.5rem)}
 .desktop-nav {gap:clamp(.9rem,1.5vw,1.75rem);font-size:.94rem;font-weight:560}
 .desktop-nav a {display:grid;align-items:center;min-height:44px}
-.desktop-nav a:hover,.desktop-nav [aria-current],footer a:hover {color:var(--green);text-decoration:underline;text-underline-offset:5px}
+.desktop-nav a:hover,.desktop-nav [aria-current] {color:var(--green);text-decoration:underline;text-underline-offset:5px}
 .button {display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.7rem 1.45rem;background:var(--deep);color:#fff;font-weight:650;border-radius:2rem;gap:.75rem}
 .button:hover {background:var(--green)}
 .header .button {color:var(--lime)}
@@ -70,13 +70,6 @@ h3 {font-size:clamp(1.2rem,1.7vw,1.65rem);letter-spacing:-.025em}
 .callout {background:var(--deep);color:white;padding:clamp(2.4rem,4.5vw,5rem) max(var(--gutter),calc((100% - 90rem)/2));display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
 .callout p {margin:.5rem 0 0;color:var(--mint)}
 .callout :focus-visible {outline-color:var(--lime)}
-footer {background:var(--mint)}
-.footer-grid {padding-block:3rem;display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:2rem}
-.footer-grid a {display:block;width:fit-content;margin-block:.4rem}
-.footer-grid h2 {font-size:1.1rem;letter-spacing:0;margin-bottom:.7rem}
-.foot-brand img {width:10rem}
-.foot-bottom {gap:1.2rem;border-top:1px solid var(--line);padding-block:1.3rem;font-size:.85rem}
-.foot-bottom span {margin-right:auto}
 .mast {background:var(--mint);padding:clamp(2rem,4.5vw,4.5rem) max(var(--gutter),calc((100% - 90rem)/2));border-bottom:1px solid var(--line)}
 .mast-copy {min-width:0}
 .mast-copy>p {margin:1rem 0 0}
@@ -154,11 +147,8 @@ address {font-style:normal;margin:1rem 0}
   .head-inner .button {font-size:.88rem;padding:.55rem .8rem;min-height:44px}
   .brand img {width:clamp(7.2rem,28vw,10rem)}
   .split,.detail,.mast-grid,.people,.quotes {grid-template-columns:1fr}
-  .journal-grid,.footer-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .journal-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
   .journal-card :is(h2,h3) {font-size:1.2rem}
-  .footer-grid {gap:1.2rem;font-size:.94rem}
-  .foot-bottom {flex-wrap:wrap}
-  .foot-bottom span {width:100%}
   .with-photo .mast-copy {padding-right:0}
   .mast-photo {min-height:0;aspect-ratio:2.1}
   .mast h1 {font-size:clamp(2.05rem,8.8vw,3.4rem)}
@@ -196,7 +186,6 @@ address {font-style:normal;margin:1rem 0}
 .whatsapp-float {position:fixed;z-index:3;right:max(.85rem,env(safe-area-inset-right));bottom:max(.85rem,env(safe-area-inset-bottom));display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-width:48px;height:48px;padding:0;background:var(--forest);color:white;border-radius:2rem;box-shadow:0 3px 14px #102f1530;font-size:.9rem;font-weight:700}
 .whatsapp-float span {display:none}
 .whatsapp-float:hover {background:var(--green)}
-.foot-bottom {padding-bottom:max(4.5rem,calc(3.5rem + env(safe-area-inset-bottom)))}
 @media print {.whatsapp-float {display:none}}
 
 .branch-directory {display:grid;gap:clamp(2rem,4vw,4rem);padding-block:clamp(2rem,4vw,4rem)}
@@ -571,10 +560,6 @@ html {scrollbar-color:var(--sage) var(--mint);accent-color:var(--forest);caret-c
 .menu[open] summary {position:relative}
 .menu[open] summary::before {content:"";position:absolute;right:.3rem;width:15px;border-top:2px solid;transform:rotate(-45deg)}
 @media(max-width:26rem) {.menu[open] summary::before {right:calc(50% - 7.5px)}}
-.foot-brand img {width:min(100%,13rem)}
-.footer-grid a {padding-block:.32rem;overflow-wrap:anywhere}
-.footer-grid h2 {font-weight:750}
-.footer-grid,.foot-bottom {column-gap:clamp(1rem,4vw,4rem)}
 .under {text-decoration-thickness:1px}
 .under:hover,.reading a:hover {text-decoration-thickness:2px}
 .directory-row>span {display:grid;place-items:center;color:var(--forest);background:var(--mint);width:44px;height:44px;border-radius:50%;flex:none}
@@ -614,10 +599,6 @@ html {scrollbar-color:var(--sage) var(--mint);accent-color:var(--forest);caret-c
 .shop-head>div+div {border-top:1px solid var(--sage);padding-top:1rem}
 .store-price strong,.promotion-list strong {font-weight:600}
 .basket-row img,.add-control select {border-radius:10px}
-@media(max-width:68rem){
- .footer-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
- .footer-grid>div:first-child {grid-column:1/-1}
-}
 @media(max-width:52rem) {
  .approach {grid-template-columns:1fr;gap:2.4rem}
  .story-copy {max-width:unset}
@@ -625,9 +606,6 @@ html {scrollbar-color:var(--sage) var(--mint);accent-color:var(--forest);caret-c
  .home-services .services-intro {position:static}
 }
 @media(max-width:44rem) {
- .footer-grid {grid-template-columns:1fr 1fr}
- .footer-grid>div:last-child {grid-column:1/-1}
- .footer-grid a {padding-block:.5rem}
  .journal-grid {grid-template-columns:1fr}
  .journal-card {display:grid;grid-template-columns:32% 1fr;gap:.35rem 1.1rem;align-content:start}
  .journal-card img {grid-row:1/3;aspect-ratio:1;align-self:start}
@@ -644,7 +622,6 @@ html {scrollbar-color:var(--sage) var(--mint);accent-color:var(--forest);caret-c
  .shop-head .pricing-note {font-size:.9rem}
  .shop-head {gap:.7rem;padding-block:1.2rem}
  .shop-head>div+div {padding-top:.65rem}
- .foot-bottom {font-size:.8rem}
 }
 
 @media(max-width:72rem) {
@@ -654,7 +631,6 @@ html {scrollbar-color:var(--sage) var(--mint);accent-color:var(--forest);caret-c
 }
 @media(max-width:60rem) {
   .quick-contact {display:none}
-  .foot-bottom {padding-bottom:1.6rem}
   .menu nav a:last-child {color:var(--green);border-bottom:none}
 }
 @media(max-width:26rem) {
