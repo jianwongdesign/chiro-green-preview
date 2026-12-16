@@ -22,7 +22,8 @@ img {display:block;max-width:100%}
 a {color:inherit;text-decoration:none}
 a:focus-visible,summary:focus-visible {outline:3px solid var(--sage);outline-offset:3px}
 p {margin:.6rem 0 1rem}
-h1,h2,h3,h4 {margin:0;font-weight:640;line-height:1.16;text-wrap:balance}
+/* Let headings and introductions fill their column before wrapping. */
+h1,h2,h3,h4 {margin:0;font-weight:640;line-height:1.16}
 h1 {font-size:clamp(2.45rem,4.55vw,4.6rem);letter-spacing:-.04em}
 h2 {font-size:clamp(2rem,3.12vw,3.2rem);letter-spacing:-.04em}
 h3 {font-size:clamp(1.2rem,1.7vw,1.65rem);letter-spacing:-.025em}
@@ -71,9 +72,10 @@ h3 {font-size:clamp(1.2rem,1.7vw,1.65rem);letter-spacing:-.025em}
 .actions {gap:1rem 1.5rem;flex-wrap:wrap}
 .callout .button {background:var(--lime);color:var(--forest)}
 .callout .button:hover {background:var(--mint)}
-.under,.reading a,.review-link {display:inline-block;text-decoration:underline;text-underline-offset:.27em}
+.under {display:inline-block}
+.under,.reading a,.review-link {text-decoration:underline;text-underline-offset:.27em}
 .split,.detail {display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(2rem,7vw,8rem);align-items:start}
-.lead,.mast-copy>p {font-size:clamp(1.03rem,1.4vw,1.25rem);color:var(--muted);text-wrap:pretty}
+.lead,.mast-copy>p {font-size:clamp(1.03rem,1.4vw,1.25rem);color:var(--muted)}
 .prices a,.phone {display:flex;align-items:center;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);padding:1.25rem 0}
 .prices a:last-child {border-bottom:1px solid var(--line)}
 .journal-card:hover :is(h2,h3),.prices a:hover span {text-decoration:underline;text-underline-offset:4px}
@@ -81,7 +83,6 @@ h3 {font-size:clamp(1.2rem,1.7vw,1.65rem);letter-spacing:-.025em}
 .story-photo {display:block;width:100%;height:auto}
 .story-copy {min-width:0;padding:clamp(1.5rem,3.5vw,4rem)}
 .mast-photo img {width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-.story p {text-wrap:pretty}
 .story .under {margin-right:1rem}
 .section-title {justify-content:space-between;gap:1rem;margin-bottom:2rem}
 .journal-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3rem 2rem}
@@ -92,8 +93,7 @@ h3 {font-size:clamp(1.2rem,1.7vw,1.65rem);letter-spacing:-.025em}
 .callout p {margin:.5rem 0 0;color:var(--mint)}
 .callout :focus-visible {outline-color:var(--lime)}
 .visit-plan {display:grid;grid-template-columns:1fr;gap:1.8rem;align-items:center}
-.visit-plan .visit-copy {max-width:42rem}
-.visit-copy p {max-width:53ch;margin-top:1rem;text-wrap:pretty}
+.visit-copy p {margin-top:1rem}
 .visit-copy .actions {margin-top:1.55rem;gap:.65rem 1.6rem}
 .visit-copy .under {display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 .visit-copy .under:hover {color:var(--lime)}
@@ -104,7 +104,7 @@ h3 {font-size:clamp(1.2rem,1.7vw,1.65rem);letter-spacing:-.025em}
 .visit-price strong {color:var(--lime);font-size:clamp(2.65rem,4.7vw,4.5rem);line-height:1.05;letter-spacing:-.045em;font-weight:620}
 .visit-price span {color:var(--mint)}
 .visit-price b {color:var(--forest);background:var(--lime);border-radius:2rem;font-size:.9rem;padding:.25rem .8rem}
-.visit-plan .visit-terms {grid-column:1/-1;border-top:1px solid var(--sage);padding-top:1.2rem;margin:0;font-size:.92rem;text-wrap:pretty}
+.visit-plan .visit-terms {grid-column:1/-1;border-top:1px solid var(--sage);padding-top:1.2rem;margin:0;font-size:.92rem}
 @media(min-width:52rem) {
   .visit-plan:has(.visit-offer) {grid-template-columns:1fr 1fr;gap:clamp(2rem,3vw,3.2rem) 5vw}
   .visit-offer {border:0;border-left:1px solid var(--sage);padding:0 0 0 5vw}
@@ -137,7 +137,7 @@ h3 {font-size:clamp(1.2rem,1.7vw,1.65rem);letter-spacing:-.025em}
 .crumb {font-size:.9rem;color:var(--green);margin-bottom:1.8rem}
 .crumb a {text-decoration:underline;text-underline-offset:.2rem}
 .detail {grid-template-columns:minmax(0,2.1fr) minmax(13rem,.8fr)}
-.reading {font-size:clamp(1rem,1.2vw,1.125rem);line-height:1.8;overflow-wrap:anywhere;max-width:72ch}
+.reading {font-size:clamp(1rem,1.2vw,1.125rem);line-height:1.8;overflow-wrap:anywhere}
 .reading h2 {font-size:clamp(1.6rem,2.5vw,2.6rem);margin:2rem 0 .8rem}
 .reading h2:first-child,.reading section:first-child>h2:first-child {margin-top:0}
 .reading h3 {margin:1.4rem 0 .4rem}
@@ -145,6 +145,7 @@ h3 {font-size:clamp(1.2rem,1.7vw,1.65rem);letter-spacing:-.025em}
 .reading .button {color:white;text-decoration:none}
 .reading table {display:block;overflow-x:auto;border-collapse:collapse}
 .reading td,.reading th {padding:.6rem;border:1px solid var(--line)}
+/* Keep long journal and policy text in a dedicated reading column. */
 .article {max-width:min(72ch,50rem)}
 .article>img {width:100%;height:auto;max-height:30rem;object-fit:cover;margin-bottom:2rem}
 .sidebox {padding:1.5rem;background:var(--mint);width:100%}
@@ -481,7 +482,6 @@ address {font-style:normal;margin:1rem 0}
   body:has(.care) .header .button {min-height:44px;padding-block:.5rem}
 }
 .approach>div:first-child {position:static;max-height:none;overflow:visible}
-.approach h2 span {display:block}
 .approach .lead {margin:1.2rem 0 1.5rem}
 .approach ul {list-style:none;padding:0;margin:0;border-bottom:1px solid var(--line)}
 .approach li {display:flex;align-items:start;gap:clamp(.8rem,1.3vw,1.5rem);padding:1.55rem 0;border-top:1px solid var(--line)}
@@ -497,7 +497,7 @@ address {font-style:normal;margin:1rem 0}
 .promotion-list p {color:var(--mint);margin-bottom:0}
 .standard-fees {display:flex;gap:1.5rem;align-items:baseline}
 .standard-fees a {flex:none}
-.pricing-note,.fee-catalogue>.pricing-note {font-size:1rem;line-height:1.55;color:var(--green);margin:1rem 0;max-width:75ch}
+.pricing-note,.fee-catalogue>.pricing-note {font-size:1rem;line-height:1.55;color:var(--green);margin:1rem 0}
 @media(max-width:44rem) {
   .promotion-list {grid-template-columns:1fr;gap:1.25rem}
   .approach svg {padding:.5rem;width:20px;height:20px}
@@ -545,10 +545,10 @@ address {font-style:normal;margin:1rem 0}
 .store-price strong {font-size:clamp(1.6rem,2.25vw,2.5rem);font-weight:640;letter-spacing:-.035em;line-height:1.1}
 .store-price small,.service-info p {color:var(--muted)}
 .service-option {display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto minmax(9rem,15%);gap:clamp(1.5rem,4vw,5rem);border-top:1px solid var(--line);padding:clamp(1.3rem,2vw,2rem) 0}
-.service-info p {margin:.45rem 0 .25rem;max-width:62ch}
+.service-info p {margin:.45rem 0 .25rem}
 .service-info .under {font-size:.9rem;font-weight:600;padding-block:.3rem}
 .store-detail:hover {text-decoration:underline;text-underline-offset:.18em}
-.payment-help p {color:var(--green);margin-top:1rem;max-width:35ch}
+.payment-help p {color:var(--green);margin-top:1rem}
 @media(max-width:58rem) {
  .shop-toolbar {grid-template-columns:1fr}
  .store-filters button {padding-inline:.85rem;font-size:.93rem}
@@ -644,17 +644,14 @@ html {scrollbar-color:var(--sage) var(--mint);accent-color:var(--forest);caret-c
 .approach li h3 {font-size:clamp(1.15rem,1.6vw,1.48rem)}
 .approach li p {line-height:1.68}
 .story {background:white;gap:clamp(1.4rem,5vw,5rem)}
-.story-copy {padding:0;max-width:50ch}
+.story-copy {padding:0}
 .story-photo,.mast-photo,.fee-detail-layout,.branch-panel {overflow:hidden;border-radius:var(--radius) var(--radius) var(--curve) var(--radius)}
 .story-copy>p:not(.eyebrow) {margin:1.3rem 0 1.7rem;font-size:1.1rem;color:var(--muted)}
 .mast.with-photo {background:white;padding-block:clamp(1.2rem,3vw,3.2rem)}
 .mast-photo {min-height:clamp(18rem,26vw,25rem)}
-.mast-copy>p {max-width:54ch}
-.mast:not(.with-photo) h1 {max-width:25ch}
 .mast:has(+.article) {background:white;padding-bottom:0;border:0}
-.mast:has(+.article) .mast-copy {max-width:68rem;margin:auto;text-align:center}
-.mast:has(+.article) h1 {margin-inline:auto;font-size:clamp(2rem,4.2vw,4rem)}
-.mast:has(+.article) p {margin-inline:auto}
+.mast:has(+.article) .mast-copy {text-align:center}
+.mast:has(+.article) h1 {font-size:clamp(2rem,4.2vw,4rem)}
 .article.section {padding-top:clamp(1.5rem,3vw,3rem)}
 .sidebox,.gallery img,.journal-card img,.article img {border-radius:var(--radius)}
 .sidebox a:hover {text-decoration:underline}
@@ -664,13 +661,12 @@ html {scrollbar-color:var(--sage) var(--mint);accent-color:var(--forest);caret-c
 .journal-card time {margin-top:1.15rem}
 .journal-card:hover img {outline:2px solid var(--sage);outline-offset:3px}
 .faq summary {padding: .25rem 0}
-.shop-head .lead {max-width:47ch;font-size:clamp(1rem,1.27vw,1.18rem)}
+.shop-head .lead {font-size:clamp(1rem,1.27vw,1.18rem)}
 .shop-head>div+div {border-top:1px solid var(--sage);padding-top:1rem}
 .store-price strong,.promotion-list strong {font-weight:600}
 .basket-row img,.add-control select {border-radius:10px}
 @media(max-width:52rem) {
  .approach {grid-template-columns:1fr;gap:2.4rem}
- .story-copy {max-width:unset}
  .story {gap:1.6rem}
 }
 @media(max-width:44rem) {
@@ -715,9 +711,9 @@ html {scrollbar-color:var(--sage) var(--mint);accent-color:var(--forest);caret-c
 .profile-layout {display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr);align-items:center;gap:clamp(2rem,6vw,7.5rem)}
 .profile-portrait {overflow:hidden;border-radius:var(--radius) var(--radius) var(--curve) var(--radius);background:var(--mint)}
 .profile-portrait>* {aspect-ratio:4/5;width:100%;object-fit:cover;object-position:center top}
-.profile-copy h1 {font-size:clamp(2.6rem,5vw,4.8rem);text-wrap:balance;line-height:1.1}
+.profile-copy h1 {font-size:clamp(2.6rem,5vw,4.8rem);line-height:1.1}
 .profile-focus {font-size:clamp(1.12rem,1.8vw,1.6rem);line-height:1.35;font-weight:580;letter-spacing:-.025em;color:var(--green);margin:1rem 0}
-.profile-description {margin:clamp(1.2rem,2vw,2rem) 0;padding-block:clamp(1.2rem,2vw,2rem) 0;border-top:1px solid var(--line);font-size:clamp(1rem,1.4vw,1.22rem);max-width:54ch;text-wrap:pretty;line-height:1.75}
+.profile-description {margin:clamp(1.2rem,2vw,2rem) 0;padding-block:clamp(1.2rem,2vw,2rem) 0;border-top:1px solid var(--line);font-size:clamp(1rem,1.4vw,1.22rem);line-height:1.75}
 .profile-nav {display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:clamp(2rem,4vw,4rem);border-top:1px solid var(--line);padding-top:1.2rem}
 .profile-nav a {display:flex;align-items:center;gap:.8rem;min-height:48px;font-weight:600}
 .profile-nav a:hover {text-decoration:underline;text-underline-offset:.24em}
@@ -753,7 +749,6 @@ html {scrollbar-color:var(--sage) var(--mint);accent-color:var(--forest);caret-c
 .visit-follow {display:grid;grid-template-columns:minmax(0,.82fr) 1fr;align-items:center;gap:clamp(2rem,6vw,6.5rem);border-top:1px solid var(--line);padding-block:clamp(3rem,5.5vw,6rem)}
 .visit-follow img {width:100%;aspect-ratio:1/1.08;max-height:34rem;min-height:0;object-fit:cover;object-position:50% 44%;border-radius:var(--radius) var(--radius) var(--curve) var(--radius)}
 .visit-follow h3 {font-size:clamp(1.2rem,1.4vw,1.45rem);margin-top:1.65rem}
-.visit-follow p {max-width:57ch}
 .visit-more {display:inline-flex;min-height:44px;gap:.8rem;align-items:center;font-weight:650;margin-top:1.2rem}
 .visit-more:hover,.visit-location:hover strong {text-decoration:underline;text-underline-offset:.25em}
 .visit-directions {display:grid;grid-template-columns:minmax(0,.82fr) 1fr;gap:clamp(2rem,6vw,6.5rem);border-top:1px solid var(--line);padding-top:clamp(2rem,4vw,4rem)}
@@ -766,7 +761,7 @@ html {scrollbar-color:var(--sage) var(--mint);accent-color:var(--forest);caret-c
   .visit-prep li {display:block}
   .visit-prep svg {margin-bottom:.55rem}
   .visit-walkthrough h3 {display:block;font-size:1.14rem}
-  .visit-walkthrough h3 span {display:block;margin-bottom:.5rem}
+  .visit-walkthrough h3 span {margin-right:.65rem}
   .visit-follow,.visit-directions {gap:2rem}
   .visit-follow img {aspect-ratio:2/3;max-height:30rem}
 }
@@ -787,20 +782,19 @@ html {scrollbar-color:var(--sage) var(--mint);accent-color:var(--forest);caret-c
   .visit-walkthrough li {display:block}
   .visit-walkthrough img {aspect-ratio:1.6}
   .visit-walkthrough h3 {margin:1.15rem 0 .55rem;font-size:1.32rem}
-  .visit-walkthrough h3 span {display:inline;margin-right:.65rem}
   .visit-follow {gap:1.6rem}
 }
 
 /* Treatment directory and related care */
 .home-services {display:grid;grid-template-columns:1fr 1.85fr;gap:clamp(2rem,6vw,7rem);align-items:start}
 .services-intro {position:sticky;top:3rem}
-.services-intro .lead {margin:1.2rem 0 1.65rem;max-width:36ch}
+.services-intro .lead {margin:1.2rem 0 1.65rem}
 .service-photo,.treatment-photo {overflow:hidden;border-radius:var(--radius);background:var(--mint)}
 .service-photo img,.treatment-photo img {width:100%;height:100%;object-fit:cover;object-position:var(--crop,50% 50%)}
 .care-row {display:grid;grid-template-columns:clamp(6rem,9vw,9rem) 1fr auto;align-items:center;gap:clamp(1rem,2vw,2rem);padding-block:1.4rem;border-top:1px solid var(--line)}
 .care-row .service-photo {aspect-ratio:1.2;width:100%}
 .care-row h3 {font-size:clamp(1.14rem,1.5vw,1.52rem);line-height:1.25}
-.care-row p {color:var(--muted);margin:.45rem 0 0;line-height:1.55;text-wrap:pretty}
+.care-row p {color:var(--muted);margin:.45rem 0 0;line-height:1.55}
 .care-row-arrow {display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--mint)}
 .care-row:is(:focus-visible,:hover) .care-row-arrow {background:var(--forest);color:var(--lime)}
 .care-row:hover h3,.treatment-link:hover span {text-decoration:underline;text-underline-offset:.22em}
@@ -829,7 +823,7 @@ html {scrollbar-color:var(--sage) var(--mint);accent-color:var(--forest);caret-c
 /* Individual services */
 .service-lead {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5vw;padding-block:clamp(2rem,4vw,4.5rem)}
 .service-lead h1 {font-size:clamp(2.4rem,4vw,4.25rem);line-height:1.08}
-.service-lead .lead {margin:1.4rem 0 1.8rem;max-width:48ch}
+.service-lead .lead {margin:1.4rem 0 1.8rem}
 .service-lead .service-photo {width:100%;aspect-ratio:1.42;border-bottom-right-radius:var(--curve)}
 .service-lead .under {font-weight:600;line-height:44px}
 .service-body {border-block:1px solid var(--line);display:grid;grid-template-columns:minmax(12rem,1fr) 3fr;gap:clamp(2rem,6vw,7rem);align-items:start}
@@ -838,7 +832,6 @@ html {scrollbar-color:var(--sage) var(--mint);accent-color:var(--forest);caret-c
 .service-jumps a {display:flex;align-items:center;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);min-height:3.45rem;color:var(--green);font-weight:600}
 .service-jumps a:hover {color:var(--forest);text-decoration:underline;text-underline-offset:.2em}
 .service-jumps svg {width:17px}
-.service-body .reading {max-width:73ch}
 .service-body .reading h2 {margin:0 0 1.45rem}
 .service-body .reading section+section {margin-top:clamp(2.5rem,4.5vw,4.8rem)}
 .service-body .faq {padding:0}
@@ -863,12 +856,11 @@ html {scrollbar-color:var(--sage) var(--mint);accent-color:var(--forest);caret-c
 @media(max-width:56rem) {
   .home-services,.service-body {grid-template-columns:1fr}
   .services-intro,.service-jumps {position:static}
-  .services-intro .lead {max-width:52ch;margin:.9rem 0 1.1rem}
+  .services-intro .lead {margin:.9rem 0 1.1rem}
   .treatment-directory .section-title {align-items:start;flex-direction:column}
   .service-jumps {display:flex;flex-wrap:wrap;gap:0 1.4rem}
   .service-jumps strong {width:100%;margin-bottom:.45rem}
   .service-jumps a {gap:.4rem;min-height:44px;border:0;font-size:.94rem}
-  .service-body .reading {max-width:none}
   .service-lead {gap:1.5rem}
   .service-lead .actions {gap:.6rem 1rem}
   .service-lead .button {padding-inline:1rem}
