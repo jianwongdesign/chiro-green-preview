@@ -297,8 +297,8 @@ address {font-style:normal;margin:1rem 0}
 .care-heading,.care-controls {margin-inline:var(--inset) clamp(2rem,5.5vw,7rem)}
 .care-heading {grid-area:2/1;padding-block:1.4rem var(--space)}
 .care-intro h1 {
-  font-size:clamp(2.4rem,min(6.55vw,9vh),6.6rem);font-weight:450;
-  line-height:1.03;letter-spacing:-.048em;text-wrap:wrap;
+  font-size:clamp(2.4rem,min(6.55vw,9vh),6.6rem);font-weight:480;
+  line-height:1.04;letter-spacing:-.042em;
 }
 .care-facts {
   --divider-gap:clamp(.8rem,1.7vw,2.2rem);
@@ -315,12 +315,8 @@ address {font-style:normal;margin:1rem 0}
 .care-facts small {font-size:.68em;font-weight:520;margin-left:.07em}
 .care-facts svg {width:.8em;height:.8em;margin-right:.18em;align-self:center}
 .care-facts a:hover span {text-decoration:underline;text-underline-offset:.2em}
-.care-focus {font-weight:550}
-.care-place {
-  display:flex;align-items:center;gap:.52em;margin-top:.33em;
-  color:var(--lime);font-size:.62em;line-height:1.22;font-weight:460;letter-spacing:-.032em;
-}
-.care-place svg {width:3.15em;height:auto;flex:none}
+.care-focus {font-weight:540}
+.care-place {display:block;margin-top:.1em;color:var(--lime);font-size:.84em;line-height:1.08}
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
   @supports (background-clip:text) {
     .care-focus {
@@ -408,7 +404,7 @@ address {font-style:normal;margin:1rem 0}
   .care-intro {grid-template-columns:100%;grid-template-rows:auto 1fr auto}
   .care-heading,.care-controls {margin-inline:var(--gutter)}
   .care-heading {grid-area:1/1;padding-block:var(--space) calc(var(--space) * .5)}
-  .care-intro h1 {font-size:min(10.2vw,6vh,4.2rem);line-height:1.08}
+  .care-intro h1 {font-size:min(10vw,6vh,4.2rem);line-height:1.08}
   .care-facts {font-size:clamp(.69rem,3.15vw,1rem);--divider-gap:min(3.9vw,2.2rem);margin-top:calc(var(--space) * .75)}
   .care-facts strong {font-size:1.6em}
   .care-scenes {grid-area:2/1;min-height:8rem;margin-left:var(--gutter);border-bottom-left-radius:clamp(3.4rem,16vw,7rem)}
@@ -443,6 +439,7 @@ address {font-style:normal;margin:1rem 0}
 }
 @media(min-width:46.01rem) and (max-height:39rem) {
   .care-heading {padding-block:.4rem .55rem}
+  .care-place {margin-top:0}
   .care-facts {margin-top:.25rem}
   .care-facts strong {font-size:1.45em}
   .care-controls {padding-bottom:.55rem}
@@ -461,7 +458,6 @@ address {font-style:normal;margin:1rem 0}
   .care-heading {grid-area:2/1;padding-block:.38rem .1rem}
   .care-intro h1 {font-size:min(4.6vw,7.3vh);line-height:1.08}
   .care-place {font-size:.8em;margin-top:0}
-  .care-place svg {display:none}
   .care-facts {font-size:clamp(.68rem,1.55vw,.85rem);--divider-gap:1.2vw;margin-top:.15rem}
   .care-facts strong {font-size:1.25em}
   .care-facts span {gap:.08em}
