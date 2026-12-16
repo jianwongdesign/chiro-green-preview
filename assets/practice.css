@@ -1,0 +1,69 @@
+/* Keep the pointer target still while the print turns inside it. */
+.practice-print {
+  position:relative;border-radius:var(--radius) var(--radius) var(--curve) var(--radius);
+}
+.practice-print .story-photo {border-radius:inherit}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .practice-frame {perspective:1200px}
+  .practice-print {
+    pointer-events:none;
+    transition:transform .48s cubic-bezier(.18,.75,.22,1),box-shadow .4s ease;
+  }
+  .practice-print::after {
+    content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;
+    background:radial-gradient(ellipse 63% 73% at var(--light-x) var(--light-y),#fffce428,transparent);
+    box-shadow:inset 0 0 0 1px #ffffff82,inset 3px 4px 4px #ffffff50,inset -3px -4px 4px #102f153d;
+    transition:opacity .32s ease;
+  }
+  .practice-frame.is-tilted .practice-print {
+    transform:translateZ(14px) rotateX(var(--pitch)) rotateY(var(--yaw));
+    transition:transform .16s ease-out,box-shadow .32s ease;
+    box-shadow:0 3px 0 #d5dec9,0 6px 0 #a6ba97,0 19px 34px -11px #102f154d;
+  }
+  .practice-frame.is-tilted .practice-print::after {opacity:1}
+}
+.story-copy .eyebrow {margin-bottom:.7rem}
+.practice-summary p:last-child {margin:1rem 0;font-size:clamp(1rem,1.12vw,1.1rem)}
+.practice-points {list-style:none;padding:0;margin:1.45rem 0 1.65rem;display:grid;gap:1rem}
+.practice-points li {display:flex;align-items:flex-start;gap:.9rem;line-height:1.45}
+.practice-points svg {
+  flex:none;width:2.55rem;height:2.55rem;padding:.6rem;border-radius:50%;
+  background:var(--mint);color:var(--forest);margin-top:.12rem;
+}
+.practice-points strong {font-size:clamp(1.02rem,1.22vw,1.2rem);letter-spacing:-.02em;font-weight:680}
+.practice-points p {margin:.18rem 0 0;color:var(--muted);font-size:clamp(.94rem,1.02vw,1rem)}
+.practice-points a {text-decoration:underline;text-underline-offset:.2em;text-decoration-color:var(--sage)}
+.practice-points a:hover {color:var(--forest);text-decoration-color:currentColor}
+.story-copy .button:hover {background:var(--green)}
+.story-copy .under {margin:0;display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+@media (min-width:52.01rem) {
+  .story.wrap {grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);gap:clamp(2rem,4.25vw,4.5rem)}
+  .practice-frame {display:grid;align-self:stretch;align-items:center}
+  .practice-print {height:100%;max-height:min(36vw,34rem)}
+  .practice-print .story-photo {position:absolute;inset:0;height:100%;object-fit:cover;object-position:65% 50%}
+}
+@media (min-width:44.01rem) and (max-width:70rem) {
+  .story-copy h2 {font-size:3.25vw}
+  .practice-points {margin-block:1rem 1.15rem;gap:.8rem}
+  .practice-points li {gap:.65rem}
+  .practice-points svg {width:2.2rem;height:2.2rem;padding:.48rem}
+  .story-copy .actions {gap:.4rem 1.1rem;font-size:.92rem}
+  .story-copy .button {padding-inline:1rem}
+}
+@media (min-width:44.01rem) and (max-width:64rem) {
+  .story.wrap {grid-template-columns:1fr 1fr;gap:1.8rem 4vw}
+  .story-copy {display:contents}
+  .practice-frame {grid-row:1;align-self:center;display:block}
+  .practice-print {height:auto;max-height:none}
+  .practice-print .story-photo {position:static;aspect-ratio:1.42;height:auto;object-fit:cover;object-position:65% 50%}
+  .practice-summary p:last-child {margin-bottom:0}
+  .practice-points {grid-column:1/-1;grid-template-columns:repeat(3,1fr);gap:1.6rem;margin:0}
+  .practice-points li {flex-direction:column;gap:.6rem}
+  .story-copy .actions {grid-column:1/-1;justify-content:center}
+}
+@media (max-width:30rem) {
+  .story-copy h2 {font-size:7.35vw}
+  .practice-points li {gap:.75rem}
+  .story-copy .actions {gap:.5rem 1rem;font-size:.91rem}
+  .story-copy .button {padding-inline:1rem}
+}
