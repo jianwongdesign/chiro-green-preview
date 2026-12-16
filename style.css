@@ -486,7 +486,7 @@ address {font-style:normal;margin:1rem 0}
 .concern-browser label {
   display:flex;position:relative;align-items:center;justify-content:space-between;
   min-height:clamp(4.1rem,6vw,5.9rem);padding:.75rem clamp(.8rem,1.4vw,1.5rem);gap:.5rem;
-  border-bottom:1px solid var(--line);font-weight:580;font-size:clamp(1rem,1.28vw,1.3rem);line-height:1.36;
+  font-weight:580;font-size:clamp(1rem,1.28vw,1.3rem);line-height:1.36;
 }
 .concern-browser input {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
 .concern-browser label svg {flex:none;opacity:0}
