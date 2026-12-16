@@ -1,0 +1,53 @@
+.recognition {
+  margin-top:clamp(3rem,6vw,6.5rem);
+  background:color-mix(in srgb,var(--mint) 55%,white);
+}
+.recognition header {text-align:center;margin-bottom:clamp(1.8rem,3.2vw,3rem)}
+.recognition header p {color:var(--muted);margin:.75rem 0 0}
+.recognition-track {
+  --space:clamp(.85rem,1.35vw,1.35rem);
+  display:flex;gap:var(--space);overflow-x:auto;overscroll-behavior-x:contain;
+}
+.recognition-track:focus-visible,.recognition-controls button:focus-visible {
+  outline:3px solid var(--green);outline-offset:4px;
+}
+.recognition-track ul {
+  display:flex;flex:none;gap:var(--space);margin:0;padding:0;list-style:none;
+}
+.recognition-track li {
+  width:clamp(17rem,19.6vw,20rem);padding:1.6rem clamp(1.2rem,1.6vw,1.6rem) 1.65rem;
+  background:white;border-radius:var(--radius);
+}
+.recognition-track img {width:100%;height:5rem;object-fit:contain;margin:0 auto 1.5rem}
+.recognition-track h3 {font-size:clamp(1.16rem,1.3vw,1.32rem);line-height:1.35}
+.recognition-track p {font-size:.96rem;line-height:1.55;margin:.75rem 0 0;color:var(--muted)}
+.recognition-track:has(ul+ul) {scrollbar-width:none}
+.recognition-track:has(ul+ul)::-webkit-scrollbar {display:none}
+.recognition-controls:not([hidden]) {
+  display:flex;align-items:center;gap:.75rem;margin-top:clamp(1.3rem,2.5vw,2.5rem);
+}
+.recognition-dots {display:flex;gap:.36rem;margin-right:auto}
+.recognition-dots span {height:8px;width:8px;border-radius:50%;background:var(--line)}
+.recognition-dots .current {background:var(--forest)}
+.recognition-controls button {
+  display:grid;place-items:center;cursor:pointer;color:var(--forest);
+  border:1px solid var(--forest);border-radius:50%;width:46px;height:46px;padding:0;background:transparent;
+}
+.recognition-controls button:hover {background:var(--forest);color:var(--lime)}
+.recognition-controls [data-action="previous"] svg {transform:rotate(180deg)}
+.recognition-controls [data-action="motion"] {border-color:var(--sage)}
+.recognition-controls [data-action="motion"]:not(.paused) svg+svg,
+.recognition-controls .paused svg:first-child {display:none}
+@media(max-width:40rem) {
+  .recognition h2 {font-size:clamp(1.45rem,6.6vw,2rem)}
+  .recognition header p {font-size:.93rem}
+  .recognition-track li {width:min(78vw,19rem);padding:1.25rem}
+  .recognition-track img {height:4.4rem;margin-bottom:1.25rem}
+  .recognition-controls:not([hidden]) {gap:.5rem}
+  .recognition-dots {gap:.25rem}
+}
+@media print {
+  .recognition-track {display:block}
+  .recognition-track ul {flex-wrap:wrap}
+  .recognition-track ul[aria-hidden],.recognition-controls:not([hidden]) {display:none}
+}
