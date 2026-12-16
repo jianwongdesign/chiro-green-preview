@@ -559,20 +559,95 @@ address {font-style:normal;margin:1rem 0}
   .approach li svg {padding:.56rem;width:21px;height:21px}
 }
 
-.promotions {padding-block:clamp(3.3rem,6.2vw,6.5rem)}
-.promotion-panel {background:var(--forest);color:white;padding:clamp(1.35rem,3.5vw,4rem);border-radius:var(--radius)}
-.promotion-panel a:focus-visible {outline-color:var(--lime)}
-.promotion-list {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem}
-.promotion-list>div {border-top:1px solid var(--sage);padding-top:1.2rem}
-.promotion-list strong {display:block;color:var(--lime);font-size:clamp(2.8rem,5vw,5rem);line-height:1.12;letter-spacing:-.04em;margin-bottom:.6rem}
-.promotion-list p {color:var(--mint);margin-bottom:0}
-.standard-fees {display:flex;gap:1.5rem;align-items:baseline}
-.standard-fees a {flex:none}
+/* Homepage promotions */
+.promotions {background:var(--forest);color:white;margin-bottom:clamp(3.3rem,6.2vw,6.5rem)}
+.promotions .section-title {margin-bottom:clamp(1.65rem,3.2vw,3.2rem)}
+.promotions .button {background:var(--lime);color:var(--forest)}
+.promotions .button:hover {background:white}
+.promotions :focus-visible {outline-color:var(--lime)}
+.promo-shop {display:inline-flex;gap:.65rem;align-items:center;min-height:44px;font-weight:570}
+.promo-shop:hover {text-decoration:underline;text-underline-offset:.25em}
+.promotion-list {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,1.8vw,2rem)}
+.promotion-ticket {
+  --pad:clamp(1.3rem,2.15vw,2.25rem);
+  display:flex;flex-direction:column;overflow:hidden;
+  background:white;color:var(--forest);border-radius:var(--radius);padding:0 var(--pad) var(--pad);
+}
+.promotion-ticket:target {outline:2px solid var(--lime);outline-offset:5px;scroll-margin-top:2rem}
+#shockwave-offer {background:var(--mint)}
+#plus-offer {background:var(--lime)}
+.promotion-price {position:relative;padding:var(--pad) 0;margin-bottom:var(--pad);border-bottom:1.5px dashed var(--sage)}
+.promotion-price strong::after {
+  content:"";position:absolute;inset:0 calc(-1 * var(--pad)) 0 auto;width:58%;pointer-events:none;
+  background:repeating-radial-gradient(ellipse at 110% -5%,transparent 0 8px,var(--sage) 8.5px 9.5px,transparent 10px 11px);
+  mask-image:linear-gradient(115deg,transparent 17%,#000 100%);opacity:.68;
+}
+#shockwave-offer .promotion-price strong::after {transform:scaleY(-1)}
+#plus-offer .promotion-price strong::after {background:repeating-radial-gradient(ellipse at 120% 50%,transparent 0 8px,var(--sage) 8.5px 9.5px,transparent 10px 11px)}
+.promotion-price strong {display:flex;align-items:flex-start;gap:.035em;line-height:1.07;font-size:clamp(3.7rem,5.6vw,5.8rem);letter-spacing:-.06em}
+.promotion-price strong span {font-size:.5em;margin-top:.1em;letter-spacing:0}
+.promotion-price::before,.promotion-price::after {
+  content:"";position:absolute;width:1.55rem;aspect-ratio:1;border-radius:50%;background:var(--forest);
+  bottom:-.8rem;left:calc(-1 * var(--pad) - .775rem);
+}
+.promotion-price::after {left:auto;right:calc(-1 * var(--pad) - .775rem)}
+.promotion-ticket h3 {font-size:clamp(1.28rem,1.75vw,1.85rem);line-height:1.22;font-weight:620}
+.promotion-ticket p {margin:.75rem 0 0;color:var(--muted);line-height:1.5}
+.promotion-order {display:grid;container-type:inline-size;gap:1.25rem;margin-top:auto;padding-top:1.35rem}
+.promotion-order fieldset {border:0;padding:0;margin:0;min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:.25rem .9rem}
+.promotion-order label {display:flex;align-items:center;gap:.35rem;min-height:44px;font-size:.92rem;cursor:pointer}
+.promotion-order input {width:1.1rem;height:1.1rem;margin:0;accent-color:var(--forest);cursor:pointer}
+.promotion-order button {
+  display:flex;gap:.65rem;align-items:center;justify-content:center;min-height:48px;
+  border:0;border-radius:2rem;color:white;background:var(--forest);font:inherit;font-weight:600;cursor:pointer;
+}
+.promotion-order button:hover {background:var(--green)}
+.promotion-order :focus-visible {outline-color:var(--forest)}
+.standard-fees {display:flex;gap:2.5rem;align-items:center;justify-content:space-between;margin-top:1.6rem}
+.standard-fees a {flex:none;color:var(--lime)}
 .pricing-note,.fee-catalogue>.pricing-note {font-size:1rem;line-height:1.55;color:var(--green);margin:1rem 0}
-@media(max-width:44rem) {
-  .promotion-list {grid-template-columns:1fr;gap:1.25rem}
-  .standard-fees {display:block;margin-top:1.25rem}
-  .promotion-list {gap:1.25rem}
+.standard-fees .pricing-note {margin:0;color:var(--mint);font-size:.94rem}
+@media(max-width:72rem) {
+  .promotion-list {grid-template-columns:1fr}
+  .promotion-ticket {display:grid;grid-template-columns:clamp(8.4rem,17vw,12rem) 1fr minmax(11rem,23%);align-items:center;column-gap:var(--pad);padding:0 var(--pad) 0 0}
+  .promotion-price {grid-row:1/3;align-self:stretch;display:grid;place-items:center;border-bottom:0;border-right:1.5px dashed var(--sage);margin:0}
+  .promotion-price strong::after {display:none}
+  .promotion-price::before,.promotion-price::after {left:auto;right:-.8rem;top:-.775rem;bottom:auto}
+  .promotion-price::after {top:auto;bottom:-.775rem}
+  .promotion-ticket h3 {padding-top:var(--pad);align-self:end}
+  .promotion-ticket p {grid-column:2;padding-bottom:var(--pad);align-self:start;margin-top:.5rem}
+  .promotion-order {grid-row:1/3;grid-column:3;margin:0;padding-block:var(--pad);gap:.75rem}
+  .promotion-order fieldset {display:grid;gap:0}
+}
+@media(max-width:46rem) {
+  .promotions .section-title {flex-direction:column;align-items:start;gap:.9rem}
+  .promotions .actions {gap:.5rem 1.2rem}
+  .promotions .button {padding-inline:1rem}
+  .standard-fees {display:block}
+  .standard-fees a {margin-top:.6rem}
+  .promotion-ticket {--pad:1.1rem;grid-template-columns:clamp(5.75rem,24vw,8rem) minmax(0,1fr)}
+  .promotion-price {grid-row:1/4}
+  .promotion-price strong {font-size:clamp(2.55rem,10vw,3.5rem)}
+  .promotion-ticket h3 {font-size:1.16rem}
+  .promotion-ticket p {padding-bottom:0;font-size:.92rem}
+  .promotion-order {grid-column:2;grid-row:3}
+  .promotion-order button {min-height:44px}
+}
+@media(max-width:24rem) {
+  .promotions .actions {font-size:.88rem;gap:.65rem}
+  .promotion-ticket {--pad:.85rem;grid-template-columns:5rem minmax(0,1fr)}
+  .promotion-price strong {font-size:2.25rem}
+  .promotion-ticket h3 {font-size:1.07rem}
+  .promotion-order button {font-size:.9rem}
+}
+
+@container (max-width:21rem) {
+  .promotion-order fieldset {column-gap:.6rem}
+  .promotion-order label {font-size:.85rem}
+}
+@container (max-width:18rem) {
+  .promotion-order fieldset {display:grid;gap:0}
+  .promotion-order label {font-size:.94rem}
 }
 
 /* Shop, cart and checkout review */

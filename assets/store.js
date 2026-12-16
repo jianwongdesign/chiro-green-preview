@@ -136,8 +136,8 @@
   }
 
   for (const button of document.querySelectorAll('[data-add]')) button.onclick = () => {
-    const select = button.parentElement.querySelector('select');
-    const id = button.dataset.add + (select ? '-' + select.value.toLowerCase().replaceAll(' ', '-') : '');
+    const choice = button.parentElement.querySelector('select, input[name="modality"]:checked');
+    const id = button.dataset.add + (choice ? '-' + choice.value.toLowerCase().replaceAll(' ', '-') : '');
     read();
     if (items[id] === 99) return message('Quantity limit reached.');
     items[id] = (items[id] || 0) + 1;
