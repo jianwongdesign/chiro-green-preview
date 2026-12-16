@@ -315,9 +315,21 @@ address {font-style:normal;margin:1rem 0}
 .care-facts svg {width:.8em;height:.8em;margin-right:.18em;align-self:center}
 .care-facts a:hover span {text-decoration:underline;text-underline-offset:.2em}
 .care-focus {font-weight:550}
-.care-place {display:block;color:var(--lime);white-space:nowrap;font-weight:470}
-.care-place span {position:relative}
-.care-place svg {position:absolute;left:0;bottom:-.205em;width:101%;height:.18em;pointer-events:none}
+.care-place {
+  display:flex;align-items:center;gap:.52em;margin-top:.33em;
+  color:var(--lime);font-size:.62em;line-height:1.22;font-weight:460;letter-spacing:-.032em;
+}
+.care-place svg {width:3.15em;height:auto;flex:none}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  @supports (background-clip:text) {
+    .care-focus {
+      background:linear-gradient(105deg,var(--lime) 34%,var(--mint) 47%,white 60%) 100% 0 / 310% 100% no-repeat;
+      background-clip:text;color:transparent;
+      transition:background-position .55s ease-out;
+    }
+    .care-focus:hover {background-position:0 0}
+  }
+}
 .care-controls {grid-area:3/1;padding-bottom:1.4rem}
 .featured-care {
   border:0;min-width:0;margin:0;padding:0;
@@ -415,12 +427,6 @@ address {font-style:normal;margin:1rem 0}
   .care-controls .button,.promo-jump {font-size:.8rem}
   .featured-care label {font-size:.74rem}
 }
-@media(min-height:44.01rem) {
-  .care-intro h1 {padding-bottom:.25em}
-}
-@media(max-height:44rem) {
-  .care-place svg {display:none}
-}
 @media(min-width:46.01rem) and (max-height:49rem) {
   .care {--space:2.7vh}
   .care-heading {padding-top:.7rem}
@@ -453,6 +459,8 @@ address {font-style:normal;margin:1rem 0}
   .care-heading,.care-controls {margin-inline:4vw 3vw}
   .care-heading {grid-area:2/1;padding-block:.38rem .1rem}
   .care-intro h1 {font-size:min(4.6vw,7.3vh);line-height:1.08}
+  .care-place {font-size:.8em;margin-top:0}
+  .care-place svg {display:none}
   .care-facts {font-size:clamp(.68rem,1.55vw,.85rem);--divider-gap:1.2vw;margin-top:.15rem}
   .care-facts strong {font-size:1.25em}
   .care-facts span {gap:.08em}
