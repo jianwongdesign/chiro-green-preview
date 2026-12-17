@@ -1,0 +1,96 @@
+/* Corporate programme, using the home hero's cut-in photograph and colours. */
+.work-hero, .work-contact {background:var(--forest);color:white}
+.work-hero {display:grid;grid-template-columns:49% 51%}
+.work-copy {
+  padding:clamp(2.5rem,4.6vw,6rem) 3vw clamp(3rem,5.8vw,6.5rem) max(var(--gutter),50vw - 45rem);
+  align-self:center;
+}
+.work-copy .crumb {color:var(--mint)}
+.work-copy h1 {font-size:clamp(3rem,5.9vw,6rem);line-height:1.06;font-weight:580}
+.work-copy h1 span {display:inline-block;max-width:100%;color:var(--lime)}
+.work-copy p,.work-contact p {font-size:clamp(1rem,1.28vw,1.25rem);margin:1.35rem 0 1.8rem;color:var(--mint)}
+.work-hero>img {width:100%;height:100%;min-height:0;object-fit:cover;object-position:40% 45%;border-bottom-left-radius:calc(var(--curve)*2)}
+.work-hero .button,.work-contact .button {background:var(--lime);color:var(--forest)}
+.work-hero .button:hover,.work-contact .button:hover {background:var(--mint)}
+.work-more {display:inline-flex;align-items:center;min-height:44px;gap:.45rem;font-weight:600}
+.work-more:hover,.work-contact .under:hover {color:var(--lime)}
+.work-hero a:focus-visible,.work-contact :focus-visible {outline:3px solid var(--lime);outline-offset:4px}
+
+.work-programme {position:relative;min-height:min(49vw,50rem);display:flex;flex-direction:column;justify-content:center;align-items:flex-end}
+.work-programme h2,.work-programme fieldset {width:46%}
+.work-programme fieldset {border:none;padding:0;margin:clamp(1.35rem,2.6vw,2.5rem) 0 0;min-inline-size:0}
+.work-choice {border-top:1px solid var(--line)}
+.work-choice:last-child {border-bottom:1px solid var(--line)}
+.work-choice label {
+  display:flex;align-items:center;justify-content:space-between;gap:.6rem;position:relative;cursor:pointer;
+  font-size:clamp(1.14rem,1.65vw,1.65rem);letter-spacing:-.025em;font-weight:600;padding:1.15rem 0;
+}
+.work-choice input {position:absolute;clip-path:inset(50%);width:1px;height:1px;margin:0}
+.work-choice label:has(:focus-visible), .work-photos:focus-visible,.work-controls button:focus-visible {outline:3px solid var(--green);outline-offset:3px}
+.work-choice svg {flex:none;width:24px;height:24px}
+.work-choice label:hover {color:var(--green)}
+.work-choice:has(:checked) svg {transform:rotate(90deg)}
+.work-choice:not(:has(:checked))>div {display:none}
+.work-choice p {margin:0 0 1.35rem;color:var(--muted);font-size:clamp(1rem,1.14vw,1.125rem)}
+.work-choice img {
+  position:absolute;left:0;top:50%;transform:translateY(-50%);width:48%;height:auto;aspect-ratio:4/3;
+  object-fit:cover;border-radius:var(--radius) var(--radius) var(--curve) var(--radius);
+}
+.work-visits {background:var(--mint)}
+.work-heading,.work-controls:not([hidden]) {display:flex;align-items:center;gap:.65rem}
+.work-heading {justify-content:space-between;margin-bottom:clamp(1.4rem,2.5vw,2.5rem)}
+.work-controls button {
+  display:grid;place-items:center;border:1px solid var(--forest);border-radius:50%;width:46px;height:46px;
+  background:transparent;color:var(--forest);cursor:pointer;
+}
+.work-controls button:first-child svg {transform:rotate(180deg)}
+.work-controls button[aria-disabled=true] {border-color:var(--sage);color:var(--green);cursor:default}
+.work-controls button[aria-disabled=false]:hover {color:var(--lime);background:var(--forest)}
+.work-photos {
+  display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 2 * var(--gap)) / 3);
+  --gap:clamp(1rem,2vw,2rem);gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;
+  scrollbar-color:var(--sage) transparent;scrollbar-width:thin;padding-bottom:.65rem;
+}
+.work-photos figure {margin:0;scroll-snap-align:start}
+.work-photos img {width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius)}
+.work-photos figcaption {margin-top:.75rem;font-size:1.125rem;font-weight:640}
+.work-questions,.work-contact .wrap {display:grid;grid-template-columns:2fr 3fr;gap:6%}
+.work-questions .faq:last-child {border-bottom:1px solid var(--line)}
+.work-questions summary {font-size:clamp(1rem,1.22vw,1.23rem);font-weight:600;padding:.25rem 0}
+.work-questions .reading {color:var(--green)}
+.work-contact .wrap {grid-template-columns:1fr 1fr;align-items:center}
+.work-contact h2 {color:var(--lime)}
+.work-draft {background:var(--mint);color:var(--forest);padding:clamp(1.5rem,3.4vw,3.25rem);border-radius:var(--radius) var(--radius) var(--curve) var(--radius)}
+.work-draft p {font-size:clamp(1rem,1.15vw,1.15rem);color:var(--green);margin:.8rem 0}
+.work-draft button {background:none;padding:0;color:inherit;min-height:44px;font:inherit;font-weight:670;cursor:pointer;border:0;text-decoration:underline;text-underline-offset:4px}
+.work-draft button:focus-visible {outline-color:var(--green)}
+.work-draft span {font-size:.94rem;margin-inline-start:.65rem}
+@media (prefers-reduced-motion:no-preference) {
+  .work-choice img {animation:work-view .35s cubic-bezier(.2,.7,.25,1)}
+  @keyframes work-view {from {clip-path:inset(0 5% 0 0 round var(--radius))} to {clip-path:inset(0 round var(--radius))}}
+  .work-photos {scroll-behavior:smooth}
+}
+@media(max-width:64rem) {
+  .work-copy .actions {gap:.55rem 1rem;font-size:.94rem}
+  .work-photos {grid-auto-columns:calc((100% - var(--gap)) / 2)}
+  .work-questions {grid-template-columns:1fr 2fr}
+}
+@media(max-width:48rem) {
+  .work-hero,.work-contact .wrap,.work-questions {grid-template-columns:1fr}
+  .work-copy {padding:2.2rem var(--gutter) 1.65rem}
+  .work-copy h1 {font-size:clamp(2.44rem,11.2vw,4.1rem)}
+  .work-copy p {margin:1rem 0 1.35rem}
+  .work-hero>img {height:auto;aspect-ratio:16/10;object-position:50% 32%}
+  .work-programme {display:block}
+  .work-programme h2,.work-programme fieldset {width:100%}
+  .work-choice img {display:block;position:static;transform:none;width:100%;margin-bottom:1.25rem}
+  .work-contact .wrap,.work-questions {gap:2rem}
+  .work-heading {flex-wrap:wrap;gap:1.25rem}
+}
+@media(max-width:37rem) {
+  .work-photos {grid-auto-columns:93%}
+  .work-heading h2 {font-size:clamp(1.52rem,6.4vw,2rem)}
+  .work-controls button {width:44px;height:44px}
+  .work-heading {gap:.65rem}
+  .work-contact .actions {gap:.8rem}
+}
