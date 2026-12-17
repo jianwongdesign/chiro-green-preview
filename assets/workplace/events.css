@@ -10,11 +10,14 @@
 .work-copy h1 span {display:inline-block;max-width:100%;color:var(--lime)}
 .work-copy p,.work-contact p {font-size:clamp(1rem,1.28vw,1.25rem);margin:1.35rem 0 1.8rem;color:var(--mint)}
 .work-mosaic {
-  display:grid;grid-template-columns:1.95fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));
+  display:grid;grid-template-columns:1.95fr 1fr;grid-template-rows:minmax(0,4fr) minmax(0,5fr);
+  contain:size;aspect-ratio:1.12;align-self:stretch;min-width:0;width:100%;
   gap:clamp(.35rem,.7vw,.85rem);overflow:hidden;border-bottom-left-radius:calc(var(--curve)*2);
 }
 .work-mosaic img {width:100%;height:100%;min-height:0;object-fit:cover}
-.work-mosaic img:first-child {grid-row:span 2;object-position:27% 40%}
+.work-mosaic img:first-child {grid-row:span 2;object-position:20% 54%}
+.work-mosaic img:nth-child(2) {object-position:30% 40%}
+.work-mosaic img:last-child {object-position:12% 50%}
 .work-hero .button,.work-contact .button {background:var(--lime);color:var(--forest)}
 .work-hero .button:hover,.work-contact .button:hover {background:var(--mint)}
 .work-more {display:inline-flex;align-items:center;min-height:44px;gap:.45rem;font-weight:600}
@@ -106,6 +109,11 @@ html:has(.work-viewer[open]) {overflow:hidden}
   .work-copy .actions {gap:.55rem 1rem;font-size:.94rem}
   .work-photos {--size:clamp(15rem,33vw,19rem)}
   .work-questions {grid-template-columns:1fr 2fr}
+}
+@media(min-width:48.01rem) and (max-width:63rem) {
+  .work-copy {padding-block:1.8rem}
+  .work-copy .crumb {margin-bottom:1rem}
+  .work-copy p {margin-block:1rem}
 }
 @media(max-width:48rem) {
   .work-hero,.work-contact .wrap,.work-questions {grid-template-columns:1fr}
