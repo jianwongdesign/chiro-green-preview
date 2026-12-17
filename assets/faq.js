@@ -50,7 +50,7 @@
     clearAnchor();
     select.value = topic;
     update();
-    if (list.getBoundingClientRect().top < 0) list.scrollIntoView();
+    if (list.getBoundingClientRect().top < document.querySelector(".header").getBoundingClientRect().bottom) list.scrollIntoView();
   }
   buttons.forEach(button => button.addEventListener("click", () => choose(button.dataset.topic)));
   select.addEventListener("change", () => choose(select.value));

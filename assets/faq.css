@@ -47,7 +47,7 @@
   .question-filters button[aria-pressed="true"] {background:var(--forest);color:var(--lime);font-weight:670}
 }
 @media(min-width:48rem) and (min-height:42rem) {
-  .question-filters {position:sticky;top:1.5rem}
+  .question-filters {position:sticky;top:calc(var(--nav-height) + 1rem);max-height:calc(100dvh - var(--nav-height) - 2rem);overflow-y:auto}
 }
 @media(max-width:42rem) {
   .question-banner .wrap {display:block}
