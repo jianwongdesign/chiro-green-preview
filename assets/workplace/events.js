@@ -21,6 +21,47 @@
   new ResizeObserver(sync).observe(strip);
   sync();
 
+  const photos = [...strip.querySelectorAll('a')];
+  const viewer = document.querySelector('.work-viewer');
+  const frame = viewer.querySelector('.viewer-frame');
+  const caption = viewer.querySelector('p');
+  const [back, forward, close] = viewer.querySelectorAll('button');
+  let current = 0;
+
+  function show(index) {
+    current = (index + photos.length) % photos.length;
+    const link = photos[current];
+    const full = new Image();
+    full.alt = link.querySelector('img').alt;
+    full.src = link.href;
+    caption.textContent = link.nextElementSibling.textContent + ' · ' + (current + 1) + ' / ' + photos.length;
+    frame.replaceChildren(full);
+  }
+  photos.forEach((photo, index) => photo.addEventListener('click', event => {
+    if (!viewer.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    show(index);
+    viewer.showModal();
+  }));
+  close.addEventListener('click', () => viewer.close());
+  back.addEventListener('click', () => show(current - 1));
+  forward.addEventListener('click', () => show(current + 1));
+  viewer.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') show(current - 1);
+    if (event.key === 'ArrowRight') show(current + 1);
+  });
+  let start;
+  frame.addEventListener('touchstart', e => {
+    start = e.touches.length === 1 ? e.touches[0] : null;
+  }, { passive: true });
+  frame.addEventListener('touchend', e => {
+    if (!start) return;
+    const end = e.changedTouches[0];
+    const dx = end.clientX - start.clientX;
+    if (Math.abs(dx) > Math.max(50, Math.abs(end.clientY - start.clientY))) show(current + (dx < 0 ? 1 : -1));
+    start = null;
+  });
+
   const copy = document.querySelector('.work-draft button');
   if (!copy || !navigator.clipboard?.writeText) return;
   copy.hidden = false;

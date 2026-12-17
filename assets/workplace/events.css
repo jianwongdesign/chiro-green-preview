@@ -9,7 +9,12 @@
 .work-copy h1 {font-size:clamp(3rem,5.9vw,6rem);line-height:1.06;font-weight:580}
 .work-copy h1 span {display:inline-block;max-width:100%;color:var(--lime)}
 .work-copy p,.work-contact p {font-size:clamp(1rem,1.28vw,1.25rem);margin:1.35rem 0 1.8rem;color:var(--mint)}
-.work-hero>img {width:100%;height:100%;min-height:0;object-fit:cover;object-position:40% 45%;border-bottom-left-radius:calc(var(--curve)*2)}
+.work-mosaic {
+  display:grid;grid-template-columns:1.95fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));
+  gap:clamp(.35rem,.7vw,.85rem);overflow:hidden;border-bottom-left-radius:calc(var(--curve)*2);
+}
+.work-mosaic img {width:100%;height:100%;min-height:0;object-fit:cover}
+.work-mosaic img:first-child {grid-row:span 2;object-position:27% 40%}
 .work-hero .button,.work-contact .button {background:var(--lime);color:var(--forest)}
 .work-hero .button:hover,.work-contact .button:hover {background:var(--mint)}
 .work-more {display:inline-flex;align-items:center;min-height:44px;gap:.45rem;font-weight:600}
@@ -46,18 +51,43 @@
 .work-controls button:first-child svg {transform:rotate(180deg)}
 .work-controls button[aria-disabled=true] {border-color:var(--sage);color:var(--green);cursor:default}
 .work-controls button[aria-disabled=false]:hover {color:var(--lime);background:var(--forest)}
+.work-heading p {margin:.45rem 0 0;color:var(--green);font-size:clamp(1rem,1.25vw,1.18rem)}
 .work-photos {
-  display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 2 * var(--gap)) / 3);
-  --gap:clamp(1rem,2vw,2rem);gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;
-  scrollbar-color:var(--sage) transparent;scrollbar-width:thin;padding-bottom:.65rem;
+  --gap:clamp(1rem,1.7vw,1.75rem);
+  --size:clamp(15rem,24vw,23rem);
+  display:grid;grid-auto-flow:column;grid-auto-columns:var(--size);
+  grid-template-rows:repeat(2,calc(var(--size)*.75 + 2.35rem));
+  gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;
+  scrollbar-color:var(--sage) transparent;scrollbar-width:thin;padding:.35rem 0 1rem;
 }
-.work-photos figure {margin:0;scroll-snap-align:start}
-.work-photos img {width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius)}
-.work-photos figcaption {margin-top:.75rem;font-size:1.125rem;font-weight:640}
+.work-photos figure {margin:0;scroll-snap-align:start;display:grid;grid-template-rows:minmax(0,1fr) 2.35rem}
+.work-photos .portrait {grid-row:span 2}
+.work-photos a {display:block;position:relative;overflow:hidden;border-radius:var(--radius);cursor:zoom-in}
+.work-photos a:focus-visible {outline:3px solid var(--lime);outline-offset:-5px}
+.work-photos img {width:100%;height:100%;object-fit:cover}
+.work-photos svg {
+  position:absolute;right:.7rem;bottom:.7rem;padding:.5rem;width:2.15rem;height:2.15rem;
+  color:var(--forest);background:white;border-radius:50%;
+}
+.work-photos figure:has(a[href$="scoot.webp"]) img {object-position:76% center}
+.work-photos figcaption {margin-top:.5rem;font-size:clamp(.93rem,1.15vw,1.12rem);font-weight:640}
+.work-viewer {background:var(--forest);color:white;border:none;padding:0;max-width:none;max-height:none;width:100%;height:100%;overscroll-behavior:contain}
+.work-viewer[open] {display:grid;grid-template-rows:auto minmax(0,1fr);padding:1rem clamp(1rem,4vw,4rem) 2rem}
+html:has(.work-viewer[open]) {overflow:hidden}
+.viewer-tools {display:flex;align-items:center;gap:.75rem;padding-bottom:1rem}
+.viewer-tools p {margin:0 auto 0 0;font-weight:600;line-height:1.4}
+.viewer-tools button {
+  background:transparent;color:var(--lime);border:1px solid var(--sage);cursor:pointer;
+  width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;
+}
+.viewer-tools button:first-of-type svg {transform:rotate(180deg)}
+.viewer-tools button:last-child,.viewer-tools button:hover {background:var(--lime);color:var(--forest)}
+.viewer-tools button:focus-visible {outline:3px solid white;outline-offset:3px}
+.viewer-frame img {width:100%;height:100%;object-fit:contain}
+.viewer-frame {min-height:0;touch-action:pan-y pinch-zoom}
+.work-questions {align-items:start}
+.work-questions img {width:100%;aspect-ratio:1.55;object-fit:cover;object-position:50% 56%;border-radius:var(--radius) var(--radius) var(--curve) var(--radius);margin-top:1.65rem}
 .work-questions,.work-contact .wrap {display:grid;grid-template-columns:2fr 3fr;gap:6%}
-.work-questions .faq:last-child {border-bottom:1px solid var(--line)}
-.work-questions summary {font-size:clamp(1rem,1.22vw,1.23rem);font-weight:600;padding:.25rem 0}
-.work-questions .reading {color:var(--green)}
 .work-contact .wrap {grid-template-columns:1fr 1fr;align-items:center}
 .work-contact h2 {color:var(--lime)}
 .work-draft {background:var(--mint);color:var(--forest);padding:clamp(1.5rem,3.4vw,3.25rem);border-radius:var(--radius) var(--radius) var(--curve) var(--radius)}
@@ -69,10 +99,12 @@
   .work-choice img {animation:work-view .35s cubic-bezier(.2,.7,.25,1)}
   @keyframes work-view {from {clip-path:inset(0 5% 0 0 round var(--radius))} to {clip-path:inset(0 round var(--radius))}}
   .work-photos {scroll-behavior:smooth}
+  .work-photos img {transition:transform .45s cubic-bezier(.2,.7,.25,1)}
+  .work-photos a:is(:hover,:focus-visible) img {transform:scale(1.04)}
 }
 @media(max-width:64rem) {
   .work-copy .actions {gap:.55rem 1rem;font-size:.94rem}
-  .work-photos {grid-auto-columns:calc((100% - var(--gap)) / 2)}
+  .work-photos {--size:clamp(15rem,33vw,19rem)}
   .work-questions {grid-template-columns:1fr 2fr}
 }
 @media(max-width:48rem) {
@@ -80,7 +112,7 @@
   .work-copy {padding:2.2rem var(--gutter) 1.65rem}
   .work-copy h1 {font-size:clamp(2.44rem,11.2vw,4.1rem)}
   .work-copy p {margin:1rem 0 1.35rem}
-  .work-hero>img {height:auto;aspect-ratio:16/10;object-position:50% 32%}
+  .work-mosaic {aspect-ratio:1.45}
   .work-programme {display:block}
   .work-programme h2,.work-programme fieldset {width:100%}
   .work-choice img {display:block;position:static;transform:none;width:100%;margin-bottom:1.25rem}
@@ -88,7 +120,11 @@
   .work-heading {flex-wrap:wrap;gap:1.25rem}
 }
 @media(max-width:37rem) {
-  .work-photos {grid-auto-columns:93%}
+  .work-photos {--size:min(73vw,18rem)}
+  .viewer-tools {flex-wrap:wrap;gap:.5rem}
+  .viewer-tools p {flex-basis:100%}
+  .viewer-tools button:last-child {margin-left:auto}
+  .work-photos figcaption {font-size:.9rem}
   .work-heading h2 {font-size:clamp(1.52rem,6.4vw,2rem)}
   .work-controls button {width:44px;height:44px}
   .work-heading {gap:.65rem}

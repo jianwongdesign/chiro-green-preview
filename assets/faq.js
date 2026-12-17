@@ -16,14 +16,23 @@
   function update() {
     const terms = normalise(search.value).split(" ");
     let count = 0;
+    const matches = buttons.map(() => 0);
     for (const button of buttons) {
       button.setAttribute("aria-pressed", String(select.value === button.dataset.topic));
     }
     rows.forEach((row, i) => {
-      row.hidden = (select.value !== "0" && select.value !== row.dataset.group)
-        || !terms.every(term => contents[i].includes(term));
+      const relevant = terms.every(term => contents[i].includes(term));
+      if (relevant) {
+        matches[0]++;
+        matches[Number(row.dataset.group)]++;
+      }
+      row.hidden = !relevant || (select.value !== "0" && select.value !== row.dataset.group);
       if (row.hidden) row.open = false;
       else count++;
+    });
+    buttons.forEach((button, i) => {
+      const total = button.querySelector("span");
+      if (total) total.textContent = matches[i];
     });
     empty.hidden = count > 0;
     status.textContent = count === 1 ? "1 question" : count + " questions";
