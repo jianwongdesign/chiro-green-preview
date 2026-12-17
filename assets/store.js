@@ -135,6 +135,25 @@
     followHash();
   }
 
+  const visit = document.querySelector('.visit-selector');
+  if (visit) {
+    const extra = visit.querySelector('.visit-extra');
+    const cart = visit.querySelector('.visit-cart');
+    const bookingLinks = document.querySelectorAll('a[href$="/appointment/index.html"]');
+    function syncOffer() {
+      const sku = visit.querySelector('[name=visit-offer]:checked').value;
+      extra.hidden = sku !== 'promo-plus';
+      const key = extra.hidden ? sku : extra.querySelector('select').value;
+      for (const link of bookingLinks) link.hash = key;
+      cart.dataset.add = key;
+    }
+    visit.addEventListener('change', syncOffer);
+    window.addEventListener('pageshow', syncOffer);
+    syncOffer();
+    cart.hidden = false;
+    visit.querySelector('.visit-shop').remove();
+  }
+
   for (const button of document.querySelectorAll('[data-add]')) button.onclick = () => {
     const choice = button.parentElement.querySelector('select, input[name="modality"]:checked');
     const id = button.dataset.add + (choice ? '-' + choice.value.toLowerCase().replaceAll(' ', '-') : '');

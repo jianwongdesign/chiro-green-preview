@@ -153,6 +153,9 @@ h3 {font-size:clamp(1.2rem,1.7vw,1.65rem);letter-spacing:-.025em}
 /* Keep long journal and policy text in a dedicated reading column. */
 .article {max-width:min(72ch,50rem)}
 .article>img {width:100%;height:auto;max-height:30rem;object-fit:cover;margin-bottom:2rem}
+article.article {max-width:64rem;font-size:clamp(1rem,1.5vw,1.1875rem)}
+article.article>img {max-height:none;margin-inline:auto}
+article.article>img[width="512"] {max-width:min(100%,32rem)}
 .sidebox {padding:1.5rem;background:var(--mint);width:100%}
 .sidebox a {display:block;padding:.8rem 0;border-bottom:1px solid var(--line);color:var(--green)}
 .sidebox h3 {margin-bottom:.6rem}
@@ -889,10 +892,55 @@ html {scrollbar-color:var(--sage) var(--mint);accent-color:var(--forest);caret-c
 }
 
 /* First visit guide */
-.visit-welcome .actions {margin-top:1.7rem}
-.visit-welcome .under {display:inline-flex;align-items:center;min-height:44px;font-weight:600}
-.visit-welcome .mast-photo {width:100%}
-.visit-welcome .mast-photo img {object-position:48% 46%}
+.visit-welcome {background:var(--forest);color:white}
+.visit-intro {display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);padding-block:clamp(1.6rem,3.3vw,3.5rem)}
+.visit-welcome .crumb {color:var(--mint);margin-bottom:1rem}
+.visit-welcome h1 {font-weight:570}
+.visit-welcome h1 span {color:var(--lime)}
+.visit-options {display:grid;gap:.55rem;min-width:0;margin:1.4rem 0 .85rem;padding:0;border:none}
+.visit-option {display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1rem;background:#ffffff07;border:1px solid var(--sage);border-radius:var(--radius);padding:1.05rem 1.25rem;cursor:pointer;line-height:1.35}
+.visit-option:hover {border-color:var(--lime)}
+.visit-option:has(:checked) {background:var(--lime);color:var(--forest);border-color:var(--lime)}
+.visit-option:focus-within,.visit-welcome :focus-visible {outline:3px solid white;outline-offset:2px}
+.visit-option input {margin:0;width:1.15rem;height:1.15rem;accent-color:var(--forest)}
+.visit-option strong {font-size:clamp(1rem,1.4vw,1.35rem);letter-spacing:-.025em}
+.visit-option small {display:block;margin-top:.25rem;font-size:.9rem;opacity:.9}
+.visit-option b {font-size:clamp(1.75rem,2.6vw,2.7rem);font-weight:620;letter-spacing:-.04em}
+.visit-option b span {font-size:.65em;vertical-align:.27em;margin-right:.08em}
+.visit-extra:not([hidden]) {display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin:.4rem 0}
+.visit-extra select {padding:.5rem .75rem;min-height:44px;background:white;color:var(--forest);border:0;border-radius:.55rem;font:inherit}
+.visit-check {font-size:.9rem;color:var(--mint)}
+.visit-welcome .actions {margin-top:1.3rem}
+.visit-welcome .button {background:var(--lime);color:var(--forest)}
+.visit-cart:not([hidden]) {display:inline-flex;align-items:center;gap:.6rem;min-height:48px;font:inherit;font-weight:650;border:1px solid var(--line);border-radius:2rem;padding:.7rem 1.25rem;background:none;color:white;cursor:pointer}
+.visit-cart svg {width:1.2rem;height:1.2rem}
+.visit-arrival {position:relative;overflow:hidden;border-radius:var(--radius) var(--radius) var(--curve) var(--radius)}
+.visit-arrival img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 48%}
+.visit-arrival .button {position:absolute;bottom:1.5rem;left:1.5rem;background:white}
+.visit-welcome .button:hover,.visit-cart:hover {background:var(--mint);color:var(--forest)}
+.visit-fees {border-top:1px solid var(--sage);display:flex;gap:1.5rem;align-items:center;justify-content:space-between;padding-block:1.3rem}
+.visit-fees .pricing-note {margin:.25rem 0 0;color:var(--mint);font-size:.94rem}
+.visit-fees .visit-more {margin:0;color:var(--lime);flex:none}
+@media(max-width:55rem) {
+  .visit-intro {grid-template-columns:1fr;gap:1.5rem}
+  .visit-arrival {aspect-ratio:2.2}
+  .visit-arrival .button {bottom:.8rem;left:.8rem}
+  .visit-fees {display:block}
+  .visit-fees .visit-more {margin-top:.5rem}
+}
+@media(max-width:34rem) {
+  .visit-welcome h1 {font-size:clamp(2rem,9.6vw,3rem)}
+  .visit-options {margin-top:1rem}
+  .visit-option {padding:.85rem .75rem;gap:.65rem}
+  .visit-option small {font-size:.84rem}
+  .visit-extra select {width:100%}
+  .visit-welcome .actions {gap:.55rem;margin-top:1rem}
+  .visit-welcome .button,.visit-cart:not([hidden]) {padding-inline:.9rem;font-size:.92rem;gap:.45rem}
+  .visit-arrival {aspect-ratio:1.65}
+}
+@media(max-width:23rem) {
+  .visit-welcome .actions svg {display:none}
+}
 .visit-prep {background:var(--mint);padding-block:clamp(2.2rem,4vw,4rem)}
 .visit-prep h2 {font-size:clamp(1.65rem,2.45vw,2.45rem)}
 .visit-columns {list-style:none;margin:clamp(1.6rem,2.7vw,2.8rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.4rem,3vw,3.3rem)}
@@ -933,8 +981,6 @@ html {scrollbar-color:var(--sage) var(--mint);accent-color:var(--forest);caret-c
   .visit-directions {gap:1.5rem;padding-bottom:2rem}
 }
 @media(max-width:34rem) {
-  .visit-welcome .actions {gap:.55rem 1rem;margin-top:1.1rem}
-  .visit-welcome .button {padding-inline:1rem}
   .visit-walkthrough .visit-columns {gap:2.4rem}
   .visit-walkthrough li {display:block}
   .visit-walkthrough img {aspect-ratio:1.6}

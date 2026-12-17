@@ -7,8 +7,15 @@
   const previous = document.querySelector("#previous-month");
   const time = document.querySelector("#request-time");
   const care = document.querySelector("#request-care");
-  const requested = location.hash.slice(1);
-  if (Array.from(care.options).some(option => option.value === requested)) care.value = requested;
+  function readTreatment() {
+    const requested = location.hash.slice(1);
+    if (Array.from(care.options).some(option => option.value === requested)) care.value = requested;
+  }
+  readTreatment();
+  window.addEventListener("hashchange", () => {
+    readTreatment();
+    updateRequest();
+  });
   const email = document.querySelector("#request-email");
   const singapore = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Asia/Singapore", year: "numeric", month: "numeric", day: "numeric",
