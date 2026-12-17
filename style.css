@@ -573,16 +573,16 @@ address {font-style:normal;margin:1rem 0}
   background:white;color:var(--forest);border-radius:var(--radius);padding:0 var(--pad) var(--pad);
 }
 .promotion-ticket:target {outline:2px solid var(--lime);outline-offset:5px;scroll-margin-top:2rem}
-#shockwave-offer {background:var(--mint)}
-#plus-offer {background:var(--lime)}
+.promotion-ticket#shockwave-offer {background:var(--mint)}
+.promotion-ticket#plus-offer {background:var(--lime)}
 .promotion-price {position:relative;padding:var(--pad) 0;margin-bottom:var(--pad);border-bottom:1.5px dashed var(--sage)}
 .promotion-price strong::after {
   content:"";position:absolute;inset:0 calc(-1 * var(--pad)) 0 auto;width:58%;pointer-events:none;
   background:repeating-radial-gradient(ellipse at 110% -5%,transparent 0 8px,var(--sage) 8.5px 9.5px,transparent 10px 11px);
   mask-image:linear-gradient(115deg,transparent 17%,#000 100%);opacity:.68;
 }
-#shockwave-offer .promotion-price strong::after {transform:scaleY(-1)}
-#plus-offer .promotion-price strong::after {background:repeating-radial-gradient(ellipse at 120% 50%,transparent 0 8px,var(--sage) 8.5px 9.5px,transparent 10px 11px)}
+.promotion-ticket#shockwave-offer .promotion-price strong::after {transform:scaleY(-1)}
+.promotion-ticket#plus-offer .promotion-price strong::after {background:repeating-radial-gradient(ellipse at 120% 50%,transparent 0 8px,var(--sage) 8.5px 9.5px,transparent 10px 11px)}
 .promotion-price strong {display:flex;align-items:flex-start;gap:.035em;line-height:1.07;font-size:clamp(3.7rem,5.6vw,5.8rem);letter-spacing:-.06em}
 .promotion-price strong span {font-size:.5em;margin-top:.1em;letter-spacing:0}
 .promotion-price::before,.promotion-price::after {
@@ -962,18 +962,19 @@ html {scrollbar-color:var(--sage) var(--mint);accent-color:var(--forest);caret-c
 .service-body .reading h2 {margin:0 0 1.45rem}
 .service-body .reading section+section {margin-top:clamp(2.5rem,4.5vw,4.8rem)}
 /* Shared answers for programme, fee, service and patient questions. */
-:is(.faq,.question-topic details) {
+.faq {
+  font-size:1rem;line-height:1.65;color:var(--forest);
   --inset:clamp(1rem,1.6vw,1.6rem);
   background:white;border:1px solid var(--line);border-radius:var(--radius);
   scroll-margin-top:1.5rem;overflow-wrap:anywhere;
 }
-.faq+.faq,.question-topic details:not([hidden])~details {margin-top:.7rem}
-:is(.faq,.question-topic details)>summary {
+.faq:not([hidden])~.faq {margin-top:.7rem}
+.faq>summary {
   display:flex;align-items:center;justify-content:space-between;gap:1rem;cursor:pointer;
   font-weight:620;letter-spacing:-.016em;font-size:clamp(1rem,1.24vw,1.2rem);
   line-height:1.4;padding:1rem var(--inset);list-style:none;border-radius:inherit;
 }
-:is(.faq,.question-topic details)>summary::-webkit-details-marker {display:none}
+.faq>summary::-webkit-details-marker {display:none}
 .question-icon {
   flex:none;display:grid;place-items:center;width:2.25rem;height:2.25rem;background:var(--mint);
   border-radius:50%;color:var(--forest);
@@ -982,28 +983,30 @@ html {scrollbar-color:var(--sage) var(--mint);accent-color:var(--forest);caret-c
   content:"";grid-area:1/1;width:.95rem;height:2px;background:currentColor;border-radius:2px;
 }
 .question-icon::after {transform:rotate(90deg)}
-:is(.faq,.question-topic details)[open] {background:var(--forest);color:white;border-color:var(--forest)}
-:is(.faq,.question-topic details)[open] summary {color:var(--lime)}
-:is(.faq,.question-topic details)[open] .question-icon {background:var(--lime)}
-:is(.faq,.question-topic details)[open] .question-icon::after {transform:rotate(0)}
-:is(.faq,.question-topic details)>:is(.reading,.reply) {
+.faq[open] {background:var(--forest);color:white;border-color:var(--forest)}
+.faq[open] summary {color:var(--lime)}
+.faq[open] .question-icon {background:var(--lime)}
+.faq[open] .question-icon::after {transform:rotate(0)}
+.faq>.reply {
   color:var(--mint);padding:0 var(--inset) 1.35rem;line-height:1.7;
   font-size:clamp(1rem,1.13vw,1.12rem);
 }
-.faq .reading p {color:inherit;margin:0}
-.faq .reading p+p {margin-top:1rem}
-.faq .reading a {color:var(--lime)}
+.faq .reply p {color:inherit;margin:0}
+.faq .reply p+p {margin-top:1rem}
+.faq .reply a {color:var(--lime);text-decoration:underline;text-underline-offset:.23em}
+.faq .reply a:focus-visible {outline-color:var(--lime)}
+.faq>summary:focus-visible {outline-color:var(--green)}
 @media(hover:hover) {
-  :is(.faq,.question-topic details):not([open]):hover {border-color:var(--sage)}
-  :is(.faq,.question-topic details):not([open]):hover .question-icon {background:var(--lime);transform:rotate(90deg)}
+  .faq:not([open]):hover {border-color:var(--sage)}
+  .faq:not([open]):hover .question-icon {background:var(--lime);transform:rotate(90deg)}
 }
 @media(prefers-reduced-motion:no-preference) {
   .question-icon,.question-icon::after {transition:transform .24s cubic-bezier(.2,.7,.25,1),background-color .24s}
-  :is(.faq,.question-topic details)[open]>:is(.reading,.reply) {animation:answer-in .24s cubic-bezier(.2,.7,.25,1)}
+  .faq[open]>.reply {animation:answer-in .24s cubic-bezier(.2,.7,.25,1)}
   @keyframes answer-in {from {transform:translateY(-.35rem);opacity:.5}}
 }
 @media(max-width:35rem) {
-  :is(.faq,.question-topic details)>summary {gap:.7rem}
+  .faq>summary {gap:.7rem}
   .question-icon {width:1.9rem;height:1.9rem}
 }
 
