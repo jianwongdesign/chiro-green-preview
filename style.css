@@ -488,9 +488,10 @@ address {font-style:normal;margin:1rem 0}
   body:has(.care) .header .button {min-height:44px;padding-block:.5rem}
 }
 /* Clinic topics use the same native radio behaviour as the hero selector. */
-.home-services .section-title {align-items:end;margin-bottom:clamp(1.6rem,3vw,3rem)}
+.home-services {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(1.6rem,3vw,3rem) 1rem}
 .home-services .lead {margin:.8rem 0 0}
-.home-services .button {flex:none}
+.home-services>.button {grid-area:1/2;align-self:end}
+.home-services>.concern-browser {grid-column:1/-1}
 .concern-browser {display:grid;grid-template-columns:1fr 3fr;gap:clamp(1.6rem,3.6vw,4rem);align-items:start}
 .concern-browser fieldset {display:grid;min-width:0;border:0;padding:0;margin:0}
 .concern-browser label {
@@ -539,7 +540,8 @@ address {font-style:normal;margin:1rem 0}
   .approach-intro {grid-template-columns:1fr 1.32fr}
 }
 @media(max-width:56rem) {
-  .home-services .section-title {align-items:start;flex-direction:column}
+  .home-services {grid-template-columns:minmax(0,1fr)}
+  .home-services>.button {grid-area:auto;justify-self:center;width:min(100%,22rem)}
   .concern-browser fieldset {grid-template-columns:1fr 1fr}
   .concern-browser label {min-height:48px;padding:.6rem .4rem}
   .approach-intro {grid-template-columns:1fr;gap:1.6rem}
