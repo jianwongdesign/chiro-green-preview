@@ -1151,3 +1151,42 @@ html {scrollbar-color:var(--sage) var(--mint);accent-color:var(--forest);caret-c
   .treatment-label {padding-inline:.8rem}
   .service-lead .actions {font-size:.9rem}
 }
+
+/* The alternate home is a regular link, usable before scripts load. */
+.language-link {
+  display:inline-flex;align-items:center;justify-content:center;gap:.35rem;
+  flex:none;min-height:44px;min-width:44px;font-size:.91rem;font-weight:650;
+  white-space:nowrap;color:var(--forest);
+}
+.language-link:hover {color:var(--green);text-decoration:underline;text-underline-offset:.3em}
+.head-inner:has(.language-link) {gap:clamp(.5rem,1.35vw,1.75rem)}
+@media(min-width:60.01rem) and (max-width:72rem) {
+  .head-inner:has(.language-link) {gap:.45rem}
+  .head-inner:has(.language-link) .desktop-nav {gap:1vw}
+  .head-inner:has(.language-link) .button {padding-inline:.8rem}
+}
+@media(max-width:40rem) {
+  .head-inner:has(.language-link) {gap:clamp(.05rem,.65vw,.3rem)}
+  .language-link svg {display:none}
+  .language-link {font-size:.88rem}
+}
+@media(max-width:26rem) {
+  .head-inner:has(.language-link) .button span {display:none}
+  .head-inner:has(.language-link) .brand img {width:clamp(5.4rem,28vw,7.2rem)}
+}
+@media(max-width:22rem) {
+  .head-inner:has(.language-link) {width:calc(100% - .75rem);gap:0}
+  .head-inner:has(.language-link) .button {padding-inline:.65rem}
+}
+html:lang(zh) body {
+  font-family:"Plus Jakarta Sans","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  line-break:strict;
+}
+html:lang(zh) :is(h1,h2,h3,h4,.button,.featured-care label,.feedback-card blockquote) {letter-spacing:normal}
+html:lang(zh) .care-intro h1 {line-height:1.2;font-weight:600}
+html:lang(zh) .care-experience {line-height:1.55}
+html:lang(zh) .care-facts {line-height:1.4}
+html:lang(zh) .care-heading .care-brand {letter-spacing:.08em}
+html:lang(zh) :is(.approach,.story-copy,.visit-copy,.feedback-card) p {line-height:1.8}
+html:lang(zh) .featured-care label {font-weight:600}
+html:lang(zh) .promotion-ticket h3 {line-height:1.35}

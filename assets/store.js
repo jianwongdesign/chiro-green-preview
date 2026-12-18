@@ -9,6 +9,7 @@
     return;
   }
 
+  const chinese = document.documentElement.lang === 'zh-SG';
   const menu = document.querySelector('.menu');
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && menu?.open) {
@@ -23,7 +24,7 @@
   // A visitor can use any booking link after choosing treatment on the home page.
   const choices = document.querySelector('.featured-care');
   if (choices) {
-    const bookingLinks = document.querySelectorAll('a[href="appointment/index.html"]');
+    const bookingLinks = document.querySelectorAll('a[href$="appointment/index.html"]');
     function applyTreatment() {
       const selected = choices.querySelector('input:checked');
       if (!selected) return;
@@ -66,7 +67,7 @@
       return true;
     } catch {
       read();
-      message('Allow browser storage to try the demo cart.', false);
+      message(chinese ? '请允许浏览器存储数据，以试用购物车。' : 'Allow browser storage to try the demo cart.', false);
       return false;
     }
   }
@@ -76,7 +77,7 @@
     const counter = document.querySelector('[data-cart-count]');
     counter.hidden = !count;
     counter.textContent = count;
-    counter.parentElement.setAttribute('aria-label', 'View cart, ' + count + (count === 1 ? ' item' : ' items'));
+    counter.parentElement.setAttribute('aria-label', chinese ? `查看购物车，共 ${count} 项` : 'View cart, ' + count + (count === 1 ? ' item' : ' items'));
     if (!basket) return;
     const done = !basket.querySelector('.demo-complete').hidden;
     basket.querySelector('.basket-layout').hidden = !count || done;
@@ -158,9 +159,9 @@
     const choice = button.parentElement.querySelector('select, input[name="modality"]:checked');
     const id = button.dataset.add + (choice ? '-' + choice.value.toLowerCase().replaceAll(' ', '-') : '');
     read();
-    if (items[id] === 99) return message('Quantity limit reached.');
+    if (items[id] === 99) return message(chinese ? '已达到数量上限。' : 'Quantity limit reached.');
     items[id] = (items[id] || 0) + 1;
-    if (save()) message('Added to cart');
+    if (save()) message(chinese ? '已加入购物车' : 'Added to cart');
     render();
   };
   for (const button of document.querySelectorAll('[data-change]')) button.onclick = () => {

@@ -37,7 +37,10 @@
   function sync() {
     cancelAnimationFrame(frame);
     motion.classList.toggle("paused", paused);
-    motion.setAttribute("aria-label", paused ? "Start scrolling" : "Pause scrolling");
+    const chinese = document.documentElement.lang === "zh-SG";
+    motion.setAttribute("aria-label", paused
+      ? (chinese ? "开始滚动" : "Start scrolling")
+      : (chinese ? "暂停滚动" : "Pause scrolling"));
     if (paused || hovering || !visible || document.hidden) return;
     position = track.scrollLeft;
     last = performance.now();
