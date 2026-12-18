@@ -1,17 +1,13 @@
 /* Search visitors arrive with a treatment in mind. Keep the two enquiry routes together. */
 .lp-layout {display:grid;grid-template-columns:1.04fr 1fr;gap:clamp(2rem,5vw,5rem)}
 .lp-hero {background:var(--forest);color:white}
-.lp-copy {padding-block:clamp(2.6rem,4.5vw,5rem);align-self:center}
+.lp-copy {padding-block:clamp(2.2rem,3.5vw,4rem);align-self:center}
 .lp-places,.lp-chat {display:inline-flex;align-items:center;gap:.5rem;font-weight:650}
-.lp-places {color:var(--mint);min-height:44px;margin-bottom:1rem}
+.lp-places {color:var(--mint);min-height:44px;margin-bottom:.65rem}
 .lp-places:hover,.lp-chat:hover {text-decoration:underline;text-underline-offset:.3em}
 .lp-copy h1 {font-size:clamp(2.5rem,4.45vw,4.6rem);font-weight:580;line-height:1.08;letter-spacing:-.047em}
 .lp-copy h1 span {display:block;color:var(--lime)}
-.lp-copy>p {color:var(--mint);font-size:clamp(1rem,1.27vw,1.25rem);margin:1.4rem 0}
-.lp-rate {display:flex;align-items:center;gap:1.2rem;border-top:1px solid var(--sage);padding-top:1.35rem}
-.lp-rate strong {font-size:clamp(2.6rem,3.7vw,4rem);font-weight:620;line-height:1.1;letter-spacing:-.04em;color:var(--lime)}
-.lp-rate svg {color:var(--lime);width:3.2rem;height:3.2rem;flex:none}
-.lp-rate span {display:block;color:var(--mint);line-height:1.5;font-size:.95rem}
+.lp-copy>p {color:var(--mint);font-size:clamp(1rem,1.27vw,1.25rem);margin:1.2rem 0 1.55rem}
 .lp-copy .actions {margin-top:1.9rem;gap:1.6rem}
 .lp-copy .button {background:var(--lime);color:var(--forest);min-height:54px}
 .lp-copy .button:hover {background:var(--mint)}
@@ -49,7 +45,6 @@
   .lp-copy {padding-block:1.2rem 1.8rem}
   .lp-copy h1 {font-size:clamp(2rem,8.8vw,3.65rem)}
   .lp-copy>p {margin:1rem 0}
-  .lp-rate {padding-top:1rem;gap:1rem}
   .lp-copy .actions {margin-top:1.35rem}
   .lp-photo {margin-right:calc(-1 * var(--gutter));height:clamp(14rem,68vw,24rem)}
   .lp-photo img {border-bottom-left-radius:5rem}
@@ -58,7 +53,6 @@
 @media(max-width:23rem) {
   .lp-copy .actions {gap:.75rem;font-size:.9rem}
   .lp-copy .button {padding-inline:.8rem;gap:.4rem}
-  .lp-rate span {font-size:.9rem}
   .lp-chat {gap:.35rem}
 }
 body:has(.lp) .cart-link {display:none}
@@ -69,4 +63,78 @@ body:has(.lp) .cart-link {display:none}
 }
 @media(max-width:36rem) {
   .lp-decompression .lp-copy h1 {font-size:8.7vw}
+}
+
+.lp-options {padding:0;margin:0;min-width:0;border:0}
+.lp-options legend {padding:0;font-weight:650}
+.lp-options>div {display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:.7rem}
+.lp-options label {position:relative;cursor:pointer}
+.lp-options input {position:absolute;opacity:0}
+.lp-options input+span {
+  display:flex;flex-direction:column;position:relative;height:100%;justify-content:center;
+  padding:1rem 1.2rem;gap:.55rem;border:1px solid var(--sage);border-radius:var(--radius);
+  color:var(--mint);font-size:clamp(.9rem,1.12vw,1.1rem);font-weight:600;line-height:1.32;
+  transition:background .18s,color .18s;
+}
+.lp-options input+span::after {
+  content:"";position:absolute;right:.85rem;top:.85rem;box-sizing:border-box;
+  width:1.15rem;height:1.15rem;border-radius:50%;border:1.5px solid var(--mint)
+}
+.lp-options label:hover span {border-color:var(--lime)}
+.lp-options input:checked+span {color:var(--forest);background:var(--lime);border-color:var(--lime)}
+.lp-options input:checked+span::after {border:5px solid var(--forest)}
+.lp-options input:focus-visible+span {outline:3px solid #fff;outline-offset:3px}
+.lp-options strong {line-height:1.1;letter-spacing:-.045em;font-size:clamp(2.55rem,3.6vw,3.9rem);font-weight:650}
+.lp-decompression .lp-options strong {font-size:clamp(1.55rem,2.15vw,2.3rem)}
+.lp-options p {margin:.9rem 0 0;color:var(--mint)}
+.lp-extra:not([hidden]) {display:flex;align-items:center;gap:.9rem;margin-top:.7rem}
+.lp-extra select {border:1px solid var(--sage);padding:.55rem .75rem;border-radius:.6rem;background:var(--mint);color:var(--forest);font:inherit;min-height:44px}
+.lp-selection {font-weight:650;color:var(--green);margin-bottom:.85rem}
+.lp-gallery-nav:not([hidden]) {
+  position:absolute;right:var(--gutter);bottom:1.75rem;
+  display:flex;gap:.4rem;align-items:center;color:var(--forest)
+}
+.lp-gallery-nav :is(button,span) {display:flex;align-items:center;justify-content:center;background:white;min-height:46px;border-radius:2rem}
+.lp-gallery-nav button {width:46px;border:0;color:inherit;cursor:pointer}
+.lp-gallery-nav button:first-of-type svg {transform:rotate(180deg)}
+.lp-gallery-nav span {font-weight:650;font-size:.9rem;padding:.45rem 1rem}
+.lp-gallery-nav button:hover {background:var(--lime)}
+.lp-gallery-nav button:focus-visible {outline:3px solid var(--forest);outline-offset:2px}
+.lp-other {background:var(--mint)}
+.lp-other .split>div:last-child a {display:flex;align-items:center;gap:1rem;padding-block:1.35rem;font-weight:600}
+.lp-other .split>div:last-child a+a {border-top:1px solid var(--line)}
+.lp-other svg {flex:none}
+.lp-other strong {margin-left:auto;text-align:right;font-size:1.15rem}
+.lp-other a:hover span {text-decoration:underline;text-underline-offset:.3em}
+@media(max-width:62rem) {
+  .lp-options input+span {padding:.9rem}
+  .lp-options input+span::after {right:.6rem;top:.6rem;width:1rem;height:1rem}
+}
+@media(max-width:52rem) {
+  .lp-copy {padding-block:.85rem 1.45rem}
+  .lp-copy>p {margin:.8rem 0 1rem}
+  .lp-options strong {font-size:2.35rem}
+  .lp-options p {font-size:.94rem;line-height:1.5}
+  .lp-copy .actions {margin-top:1.1rem}
+  .lp-gallery-nav:not([hidden]) {bottom:1rem}
+}
+@media(max-width:30rem) {
+  .lp-options>div {gap:.55rem}
+  .lp-options input+span {font-size:clamp(.81rem,3.55vw,1rem);padding:.85rem .55rem;justify-content:flex-start}
+  .lp-options strong {font-size:clamp(1.95rem,9vw,2.6rem)}
+  .lp-decompression .lp-options strong {font-size:1.36rem}
+  .lp-other .split>div:last-child a {gap:.6rem}
+  .lp-gallery-nav span {font-size:.8rem;padding-inline:.8rem}
+  .lp-extra {flex-wrap:wrap}
+}
+@media(max-width:23rem) {
+  .lp-copy>p {margin:.5rem 0 .7rem;line-height:1.45}
+  .lp-options input+span {gap:.35rem;padding-block:.6rem}
+  .lp-options p {margin-top:.6rem}
+  .lp-copy .actions {margin-top:.9rem}
+  .lp-decompression .lp-copy .button {padding-inline:.65rem}
+  .lp-places {margin-bottom:.2rem}
+}
+@media(prefers-reduced-motion:reduce) {
+  .lp-options input+span {transition:none}
 }

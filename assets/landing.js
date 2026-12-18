@@ -9,8 +9,9 @@ if (demo) {
       if (!field.reportValidity()) return;
     }
     const clinic = demo.querySelector('select').value;
-    const topic = demo.querySelector('legend').textContent;
-    status.textContent = topic + ' for ' + clinic + ' is ready. This preview has not sent a message or booked a visit.';
+    const topic = demo.closest('.lp-form').querySelector('.lp-selection').textContent;
+    const request = topic.includes(clinic) ? topic : topic + ' at ' + clinic;
+    status.textContent = request + ' is ready for review. No message sent or visit booked.';
   });
 }
 
