@@ -1,0 +1,72 @@
+/* Search visitors arrive with a treatment in mind. Keep the two enquiry routes together. */
+.lp-layout {display:grid;grid-template-columns:1.04fr 1fr;gap:clamp(2rem,5vw,5rem)}
+.lp-hero {background:var(--forest);color:white}
+.lp-copy {padding-block:clamp(2.6rem,4.5vw,5rem);align-self:center}
+.lp-places,.lp-chat {display:inline-flex;align-items:center;gap:.5rem;font-weight:650}
+.lp-places {color:var(--mint);min-height:44px;margin-bottom:1rem}
+.lp-places:hover,.lp-chat:hover {text-decoration:underline;text-underline-offset:.3em}
+.lp-copy h1 {font-size:clamp(2.5rem,4.45vw,4.6rem);font-weight:580;line-height:1.08;letter-spacing:-.047em}
+.lp-copy h1 span {display:block;color:var(--lime)}
+.lp-copy>p {color:var(--mint);font-size:clamp(1rem,1.27vw,1.25rem);margin:1.4rem 0}
+.lp-rate {display:flex;align-items:center;gap:1.2rem;border-top:1px solid var(--sage);padding-top:1.35rem}
+.lp-rate strong {font-size:clamp(2.6rem,3.7vw,4rem);font-weight:620;line-height:1.1;letter-spacing:-.04em;color:var(--lime)}
+.lp-rate svg {color:var(--lime);width:3.2rem;height:3.2rem;flex:none}
+.lp-rate span {display:block;color:var(--mint);line-height:1.5;font-size:.95rem}
+.lp-copy .actions {margin-top:1.9rem;gap:1.6rem}
+.lp-copy .button {background:var(--lime);color:var(--forest);min-height:54px}
+.lp-copy .button:hover {background:var(--mint)}
+.lp-chat {min-height:48px}
+.lp-chat img {width:1.55rem}
+.lp-photo {position:relative;margin-right:min(calc(-1 * var(--gutter)),45rem - 50vw)}
+.lp-photo img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-bottom-left-radius:calc(var(--curve)*2)}
+.lp-chiropractic .lp-photo img {object-position:50% 32%}
+.lp-terms {padding-block:1.3rem;background:var(--mint);font-size:.94rem;color:var(--green)}
+.lp-terms strong {color:var(--forest)}
+.lp-contact {background:var(--mint)}
+.lp-contact .lp-layout {align-items:center}
+.lp-contact p {color:var(--muted)}
+.lp-clinic {padding-top:1.25rem;margin-top:1.25rem;border-top:1px solid var(--line)}
+.lp-clinic p,.lp-clinic .visit-more {margin:0}
+.lp-clinic h3 {margin-bottom:.5rem}
+.lp-form {background:white;border-radius:var(--radius) var(--curve) var(--radius) var(--radius);padding:clamp(1.3rem,3vw,3rem);min-width:0}
+.lp-form fieldset {padding:0;border:0;margin:0;min-width:0}
+.lp-form legend,.lp-form h3 {padding:0;font-size:clamp(1.35rem,2vw,1.9rem);font-weight:650;line-height:1.25;letter-spacing:-.025em}
+.lp-form label {display:block;font-weight:650;margin-top:1rem}
+.lp-form input:not([type=submit],[type=checkbox],[type=radio]),.lp-form select,.lp-form textarea {display:block;width:100%;margin-top:.4rem;padding:.8rem;border:1px solid var(--sage);border-radius:.55rem;color:var(--forest);background:white;font:450 1rem/1.5 "Plus Jakarta Sans",sans-serif}
+.lp-form :focus-visible {outline:3px solid var(--green);outline-offset:2px}
+.lp-form .button,.lp-form input[type=submit] {font:inherit;font-weight:650;cursor:pointer;border:none;background:var(--forest);color:var(--lime);min-height:50px;border-radius:2rem;padding:.75rem 1.5rem}
+.lp-form .button:hover,.lp-form input[type=submit]:hover {background:var(--green)}
+.lp-form [role=status]:not(:empty) {margin-top:1rem;font-weight:600}
+@media(max-width:62rem) {
+  .lp-layout {gap:1.6rem}
+  .lp-copy .actions {gap:1rem}
+  .lp-copy .button {padding-inline:1.1rem}
+  .lp-copy {padding-block:2rem}
+  .lp-places {margin-bottom:.6rem}
+}
+@media(max-width:52rem) {
+  .lp-layout {grid-template-columns:100%;gap:0}
+  .lp-copy {padding-block:1.2rem 1.8rem}
+  .lp-copy h1 {font-size:clamp(2rem,8.8vw,3.65rem)}
+  .lp-copy>p {margin:1rem 0}
+  .lp-rate {padding-top:1rem;gap:1rem}
+  .lp-copy .actions {margin-top:1.35rem}
+  .lp-photo {margin-right:calc(-1 * var(--gutter));height:clamp(14rem,68vw,24rem)}
+  .lp-photo img {border-bottom-left-radius:5rem}
+  .lp-copy .button {min-height:48px}
+}
+@media(max-width:23rem) {
+  .lp-copy .actions {gap:.75rem;font-size:.9rem}
+  .lp-copy .button {padding-inline:.8rem;gap:.4rem}
+  .lp-rate span {font-size:.9rem}
+  .lp-chat {gap:.35rem}
+}
+body:has(.lp) .cart-link {display:none}
+.lp-form:focus-visible {outline:3px solid var(--sage)}
+@media(max-width:52rem) {
+  .lp-contact .lp-form {order:-1;margin:0 0 2.25rem}
+  .lp-contact h2 {font-size:1.7rem}
+}
+@media(max-width:36rem) {
+  .lp-decompression .lp-copy h1 {font-size:8.7vw}
+}
